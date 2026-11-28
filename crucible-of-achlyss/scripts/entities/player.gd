@@ -28,7 +28,7 @@ var momentum = Vector2(0,0)
 var leftRightPlayer = 0
 var leftRightValue = 0
 var dashMomentum = Vector2(0,0)
-var groundedMomentum = Vector2(0,0)
+var wallJumpMomentum = Vector2(0,0)
 
 var jumping = false
 var accelJumping = false
@@ -73,6 +73,7 @@ func _process(delta: float) -> void:
 	if !(is_on_floor()):
 		if !dashing && !clinging && !jumping && !slideStopHopping:
 			playerGravity += get_gravity() * delta
+		
 	else:
 		if !dashing:
 			availableDashes = 1
@@ -126,8 +127,11 @@ func handleMomentum():
 		velocity.x = leftRightPlayer + dashMomentum[0]
 		velocity.y = dashMomentum[1] - jumpMomentum - slideStopHopMomentum
 		velocity += playerGravity
+		velocity += wallJumpMomentum
 	elif sliding && !dashing:
 		velocity.x = slideSpeed
+	if clinging:
+		velocity.y = clingEntrySpeed
 
 
 
@@ -173,7 +177,9 @@ func handleJumps():
 			slideStopHopMomentum = 0
 		if is_on_ceiling():
 			slideStopHopMomentum = 0
-	print(velocity.y)
+	
+	
+	
 func jump():
 	accelJumping = true
 	jumpMomentum += jumpPower
@@ -299,6 +305,7 @@ func handleWallMechanics():
 		var directionX = Input.get_axis('a','d')
 		
 		if !clinging && (get_wall_normal()[0] * -1) == directionX:
+			print('something')
 			if directionX == 1:
 				clingingParticles.position = Vector2(11,-8)
 				clingingParticles.initial_velocity_min = -25
@@ -322,6 +329,7 @@ func handleWallMechanics():
 	if clinging == true && abs(velocity.y) == velocity.y && velocity.y > 100:
 		clingingParticles.emitting = true
 	else:
+		#playerGravity = Vector2(0,0)
 		clingingParticles.emitting = false
 	
 	if clinging:
@@ -338,12 +346,23 @@ func handleWallMechanics():
 					clingEntrySpeed -= 4
 				else:
 					clingEntrySpeed += 4
-		velocity.y = clingEntrySpeed
+		#velocity.y = clingEntrySpeed
 		
 	if clinging:
 		if Input.is_action_just_pressed("space"):
 			var directionX = Input.get_axis('a','d')
 			clinging = false
 			wallJump(directionX * -1)
+	
+	wallJumpMomentum *= 0.95
+	if (wallJumpMomentum[0] < 10 && wallJumpMomentum[0] > -10):
+		wallJumpMomentum[0] = 0
+	if (wallJumpMomentum[1] < 10 && wallJumpMomentum[1] > -10):
+		wallJumpMomentum[1] = 0
+	
+	if is_on_floor():
+		wallJumpMomentum = Vector2(0,0)
+	
 func wallJump(orientation):
-	velocity.y = -400
+	playerGravity = Vector2(0,0)
+	wallJumpMomentum += Vector2((500*orientation), -600)
