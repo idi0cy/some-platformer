@@ -20,7 +20,7 @@ const speed_default = 250
 
 const accel = 50
 const speed = 250
-var jumpPower = 900
+var jumpPower = 1000
 const slideStopHopPower = 500
 const dashSpeed = 1250 + speed
 
@@ -148,21 +148,28 @@ func handleJumps():
 			if jumpMomentum > 100:
 				jumpMomentum = jumpMomentum + (100 - jumpMomentum) * 0.2
 		elif deaccelJumping:
-			jumpMomentum -= 24
+			if jumpMomentum > -900:
+				jumpMomentum = jumpMomentum + (-980 - jumpMomentum) * 0.3
+			else:
+				deaccelJumping = false
+				jumping = false
+				playerGravity += Vector2(0, jumpMomentum)
+				jumpMomentum = 0
+				
 		if Input.is_action_just_released('space'):
 			accelJumping = false
 			deaccelJumping = true
 		if floor(jumpMomentum) - 2 < 100:
 			accelJumping = false
 			deaccelJumping = true
-			#jumpMomentum = 0
+			jumpMomentum = 0
 		if is_on_ceiling():
 			jumpMomentum = 0
 	if slideStopHopping:
 		if slideStopHopMomentum > 75:
 			slideStopHopMomentum = slideStopHopMomentum + (75 - slideStopHopMomentum) * 0.2
 		
-		if floor(slideStopHopMomentum) - 2 < 75:
+		if floor(slideStopHopMomentum) - 50 < 75:
 			slideStopHopMomentum = 0
 		if is_on_ceiling():
 			slideStopHopMomentum = 0
@@ -229,8 +236,7 @@ func handleSlides():
 			else:
 				sliding = false
 				slideParticles.emitting = false
-		
-		#velocity.x = slideSpeed
+	
 	elif sliding && !(Input.is_action_pressed('a') || Input.is_action_pressed('d')):
 		if !(slideSpeed > -15 && slideSpeed < 15):
 			if slideSpeed > 0:
