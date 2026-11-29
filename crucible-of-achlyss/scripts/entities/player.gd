@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #region | Setting up initial variables
 
-@onready var playerSprite = get_node('Sprite2D')
+@onready var playerSprite = get_node('playerSprite')
 
 @onready var hitbox = get_node('hitbox')
 @onready var hurtbox = get_node('hurtbox')
@@ -127,6 +127,7 @@ func handleMomentum():
 				leftRightPlayer += accel
 	
 		velocity.x = leftRightPlayer + dashMomentum[0]
+	if !dashing:
 		velocity.y = dashMomentum[1] - jumpMomentum - slideStopHopMomentum
 		velocity += playerGravity
 		velocity += wallJumpMomentum
@@ -282,7 +283,7 @@ func handleDashes():
 			
 			velocity = dashDirection * dashSpeed
 			dashing = true
-			$Sprite2D.modulate = Color(0.0, 1.0, 1.0, 1.0)
+			$playerSprite.modulate = Color(0.0, 1.0, 1.0, 1.0)
 			
 			playerGravity = Vector2(0,0)
 			await get_tree().create_timer(0.15).timeout
@@ -291,7 +292,7 @@ func handleDashes():
 			dashMomentum = dashDirection * 200
 			
 			velocity = Vector2(0,0)
-			$Sprite2D.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			$playerSprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			
 			if dashDirection != Vector2(0, 1):
 				slideDashDirection = floor(dashDirection[0])
@@ -318,7 +319,6 @@ func handleWallMechanics():
 		var directionX = Input.get_axis('a','d')
 		
 		if !clinging && (get_wall_normal()[0] * -1) == directionX:
-			print('something')
 			if directionX == 1:
 				clingingParticles.position = Vector2(11,-8)
 				clingingParticles.initial_velocity_min = -25
@@ -361,11 +361,10 @@ func handleWallMechanics():
 					clingEntrySpeed += 4
 		#velocity.y = clingEntrySpeed
 		
-	if clinging:
-		if Input.is_action_just_pressed("space"):
-			var directionX = Input.get_axis('a','d')
-			clinging = false
-			wallJump(directionX * -1)
+	if Input.is_action_just_pressed("space") && is_on_wall():
+		var directionX = get_wall_normal()[0] * -1
+		clinging = false
+		wallJump(directionX * -1)
 	
 	wallJumpMomentum *= 0.95
 	if (wallJumpMomentum[0] < 10 && wallJumpMomentum[0] > -10):

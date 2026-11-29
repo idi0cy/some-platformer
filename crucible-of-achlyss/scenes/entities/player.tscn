@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv8qxjq2xxfjy"]
 
 [ext_resource type="Script" uid="uid://clqwrhmobkm1v" path="res://scripts/entities/player.gd" id="1_b0kkn"]
-[ext_resource type="Texture2D" uid="uid://dfpkdqohq6evn" path="res://icon.svg" id="1_merdl"]
+[ext_resource type="Texture2D" uid="uid://dosgi6hi8lxke" path="res://assets/sprites/playerSprites/playerDefault.png" id="2_08t41"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
@@ -19,12 +19,19 @@ point_count = 2
 _data = [Vector2(0.43349755, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ucweq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_08t41")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=1801331678]
 script = ExtResource("1_b0kkn")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078902213]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_merdl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=287432543]
 
@@ -83,3 +90,8 @@ color = Color(1, 0.78431374, 0, 1)
 [node name="dashToSlideBuffer" type="Timer" parent="." unique_id=29652960]
 wait_time = 0.1
 one_shot = true
+
+[node name="playerSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
+position = Vector2(0, -15)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ucweq")
