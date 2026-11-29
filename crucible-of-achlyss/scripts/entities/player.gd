@@ -30,6 +30,8 @@ var leftRightValue = 0
 var dashMomentum = Vector2(0,0)
 var wallJumpMomentum = Vector2(0,0)
 
+var airFriction = 0
+
 var jumping = false
 var accelJumping = false
 var deaccelJumping = false
@@ -132,6 +134,17 @@ func handleMomentum():
 		velocity.x = slideSpeed
 	if clinging:
 		velocity.y = clingEntrySpeed
+	
+	var directionX2 = Input.get_axis('a','d')
+	if directionX2 == 0:
+		if (airFriction < 10 && airFriction > -10):
+			airFriction = airFriction + (velocity.x - airFriction) * 0.2
+		else:
+			airFriction = 0
+	else:
+		airFriction = 0
+	
+	velocity.x -= airFriction
 
 
 
@@ -198,7 +211,7 @@ func handleSlides():
 		sliding = true
 		slideSpeed = velocity.x * 1.15
 		slideParticles.emitting = true
-	elif !slideDashBuffer.is_stopped() && !sliding && is_on_floor() && !dashing:
+	elif Input.is_action_pressed("s") && !slideDashBuffer.is_stopped() && !sliding && is_on_floor() && !dashing:
 		if slideDashDirection == 0 || slideDashDirection == 1:
 			slideSpeed = 450 * 1.15
 		else:
@@ -256,12 +269,12 @@ func handleSlides():
 		velocity.x = slideSpeed
 
 
-
 func handleDashes():
 	if (!dashing) && (Input.is_action_just_pressed('dash')) && (availableDashes > 0) && !sliding:
 		var dashDirection = Input.get_vector("a", "d", "w", "s")
 		
 		if dashDirection != Vector2(0,0):
+			wallJumpMomentum = Vector2(0,0)
 			jumpMomentum = 0
 			availableDashes -= 1
 			
