@@ -6,6 +6,8 @@ The Crucible of Achlyss (CoA) is a work in progress 2D platformer-shooter thing 
 # How to Play
 ---
 
+![This image was supposed to load](crucible-of-achlyss/assets/sprites/playerSprites/playerDefault.png "Crucible of Achlyss")
+
 Visit (https://idi0cy.itch.io/crucible-of-achlyss) to run the game in your browser!
 
 You only need the W, A, S, D, SHIFT, and SPACE keys to play this game as of writing.
