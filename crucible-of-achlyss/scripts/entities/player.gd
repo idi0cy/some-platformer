@@ -427,6 +427,6 @@ func handleAttackInput():
 		var angleOf = get_local_mouse_position().angle()
 		var spawnedProjectile = basicBullet.instantiate()
 		get_node('/root/testingEnv').add_child(spawnedProjectile)
-		spawnedProjectile.initiate(angleOf, global_position, get_global_mouse_position())
+		spawnedProjectile.initiate(angleOf, global_position)
 
 #endregion
