@@ -1,6 +1,6 @@
 extends Node2D
 
-var speed = 1000
+var speed = 500
 
 func initiate(orientation, location):
 	global_rotation = orientation

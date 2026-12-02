@@ -1,22 +1,29 @@
 [gd_scene format=3 uid="uid://d1cf6121cw16g"]
 
 [ext_resource type="Script" uid="uid://boxdt8x04s22c" path="res://scripts/projectiles/basic_bullet.gd" id="1_3574j"]
+[ext_resource type="Texture2D" uid="uid://dfpkdqohq6evn" path="res://icon.svg" id="2_rr2bg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dnykm"]
-size = Vector2(10, 10)
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 16)
 
 [node name="BasicBullet" type="Node2D" unique_id=1005343513]
 script = ExtResource("1_3574j")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=638856823]
-offset_left = -6.0
-offset_top = -6.0
-offset_right = 6.0
-offset_bottom = 6.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1218616327]
+z_index = -1
+position = Vector2(8.34465e-07, 0)
+scale = Vector2(0.12500001, 0.12499999)
+texture = ExtResource("2_rr2bg")
 
 [node name="bulletHitbox" type="Area2D" parent="." unique_id=273529711]
 
 [node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
 shape = SubResource("RectangleShape2D_dnykm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1028208996]
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [connection signal="body_entered" from="bulletHitbox" to="." method="_on_bullet_hitbox_body_entered"]

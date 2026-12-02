@@ -33,23 +33,23 @@ position = Vector2(559, -65)
 scale = Vector2(0.899, 3)
 
 [node name="Platform7" parent="." unique_id=1873176592 instance=ExtResource("2_1xtuw")]
-position = Vector2(1734, 351)
+position = Vector2(1705.0001, 454)
 scale = Vector2(3.16, 3.16)
 
 [node name="Platform8" parent="." unique_id=689140748 instance=ExtResource("2_1xtuw")]
-position = Vector2(1940.9999, 158.00002)
+position = Vector2(1912, 261)
 scale = Vector2(8.110894, 3.0253067)
 
 [node name="Platform9" parent="." unique_id=456509475 instance=ExtResource("2_1xtuw")]
-position = Vector2(1366.9999, 7.0000153)
+position = Vector2(1338, 109.99999)
 scale = Vector2(0.8985673, 6.657856)
 
 [node name="Platform10" parent="." unique_id=1261829535 instance=ExtResource("2_1xtuw")]
-position = Vector2(1528, 221)
+position = Vector2(1499.0001, 324)
 scale = Vector2(3.3374271, 12.661387)
 
 [node name="Platform11" parent="." unique_id=2042505893 instance=ExtResource("2_1xtuw")]
-position = Vector2(1685.9999, -211.99998)
+position = Vector2(1657, -109.00001)
 scale = Vector2(0.899, 3)
 
 [node name="Platform12" parent="." unique_id=1376555412 instance=ExtResource("2_1xtuw")]

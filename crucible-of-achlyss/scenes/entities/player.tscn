@@ -74,14 +74,6 @@ shape = SubResource("RectangleShape2D_b0kkn")
 [node name="collisionShape" type="CollisionShape2D" parent="." unique_id=1189958589]
 shape = SubResource("CircleShape2D_mt1bl")
 
-[node name="coyoteFrames" type="Timer" parent="." unique_id=19113870]
-wait_time = 0.15
-one_shot = true
-
-[node name="inputBuffer" type="Timer" parent="." unique_id=1691522915]
-wait_time = 0.1
-one_shot = true
-
 [node name="slideParticles" type="CPUParticles2D" parent="." unique_id=890175218]
 position = Vector2(0, 12)
 emitting = false
@@ -111,10 +103,22 @@ scale_amount_max = 5.0
 scale_amount_curve = SubResource("Curve_42nxq")
 color = Color(1, 0.78431374, 0, 1)
 
+[node name="outerWheelSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
+sprite_frames = SubResource("SpriteFrames_ucweq")
+frame_progress = 0.09042016
+
+[node name="attackCooldown" type="Timer" parent="." unique_id=579910299]
+wait_time = 0.15
+one_shot = true
+
 [node name="dashToSlideBuffer" type="Timer" parent="." unique_id=29652960]
 wait_time = 0.1
 one_shot = true
 
-[node name="outerWheelSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
-sprite_frames = SubResource("SpriteFrames_ucweq")
-frame_progress = 0.09042016
+[node name="coyoteFrames" type="Timer" parent="." unique_id=19113870]
+wait_time = 0.15
+one_shot = true
+
+[node name="inputBuffer" type="Timer" parent="." unique_id=1691522915]
+wait_time = 0.1
+one_shot = true

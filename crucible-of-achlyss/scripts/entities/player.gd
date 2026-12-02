@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var coyoteTimer = get_node('coyoteFrames')
 @onready var inputBuffer = get_node('inputBuffer')
 @onready var slideDashBuffer = get_node('dashToSlideBuffer')
+@onready var attackCooldown = get_node('attackCooldown')
 
 @onready var slideParticles = get_node('slideParticles')
 @onready var clingingParticles = get_node('clingingParticles')
@@ -19,6 +20,7 @@ extends CharacterBody2D
 const jumpPower_default = 750
 const accel_default = 50
 const speed_default = 250
+
 
 const accel = 50
 const speed = 250
@@ -113,35 +115,7 @@ func _process(delta: float) -> void:
 
 #region | Sprite Logic
 
-	#region | Declaring sprite variables
-
-#var wheelRotatePhase1 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel1.png")
-#var wheelRotatePhase2 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel2.png")
-#var wheelRotatePhase3 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel3.png")
-#var wheelRotatePhase4 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel4.png")
-#var wheelRotatePhase5 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel5.png")
-#var wheelRotatePhase6 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel6.png")
-#var wheelRotatePhase7 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel7.png")
-#
-#var wheelCycle = [
-	#wheelRotatePhase1, 
-	#wheelRotatePhase2,
-	#wheelRotatePhase3,
-	#wheelRotatePhase4,
-	#wheelRotatePhase5,
-	#wheelRotatePhase6,
-	#wheelRotatePhase7
-#]
-var wheelCycleIndex = 4
-
-	#endregion
-
 func handleSprites():
-	if wheelCycleIndex < 0:
-		wheelCycleIndex = 6
-	elif wheelCycleIndex > 6:
-		wheelCycleIndex = 0
-	
 	outerWheelSprite.speed_scale = (velocity.x / 100.0) * -1 + (velocity.y / 100.0) * -1
 
 #endregion
@@ -233,9 +207,9 @@ func handleJumps():
 			slideStopHopMomentum = 0
 		if is_on_ceiling():
 			slideStopHopMomentum = 0
-	
-	
-	
+
+
+
 func jump():
 	accelJumping = true
 	jumpMomentum += jumpPower
@@ -310,6 +284,7 @@ func handleSlides():
 			slideParticles.emitting = false
 	if sliding:
 		velocity.x = slideSpeed
+
 
 
 func handleDashes():
@@ -423,10 +398,14 @@ func wallJump(orientation):
 #region | Basic attack script
 
 func handleAttackInput():
-	if Input.is_action_just_pressed('click'):
+	
+	if Input.is_action_just_pressed('click') && attackCooldown.is_stopped():
 		var angleOf = get_local_mouse_position().angle()
 		var spawnedProjectile = basicBullet.instantiate()
 		get_node('/root/testingEnv').add_child(spawnedProjectile)
 		spawnedProjectile.initiate(angleOf, global_position)
+		
+		attackCooldown.start()
+	
 
 #endregion
