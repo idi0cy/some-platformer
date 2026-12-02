@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #region | Setting up initial variables
 
-@onready var playerSprite = get_node('playerSprite')
+@onready var outerWheelSprite = get_node('outerWheelSprite')
 
 @onready var hitbox = get_node('hitbox')
 @onready var hurtbox = get_node('hurtbox')
@@ -13,6 +13,8 @@ extends CharacterBody2D
 
 @onready var slideParticles = get_node('slideParticles')
 @onready var clingingParticles = get_node('clingingParticles')
+
+@onready var basicBullet = load('res://scenes/projectiles/basic_bullet.tscn')
 
 const jumpPower_default = 750
 const accel_default = 50
@@ -58,7 +60,8 @@ var clingEntrySpeed = 0
 
 func _ready() -> void:
 	#setting up everything
-	playerSprite.show()
+	outerWheelSprite.show()
+	outerWheelSprite.play()
 	
 	slideParticles.show()
 	clingingParticles.show()
@@ -95,14 +98,53 @@ func _process(delta: float) -> void:
 	else:
 		slideStopHopping = false
 	
+	handleAttackInput()
+	
 	handleSlides()
 	handleJumps()
 	handleMomentum()
 	handleDashes()
 	handleWallMechanics()
 	
+	handleSprites()
+	
 	move_and_slide()
 
+
+#region | Sprite Logic
+
+	#region | Declaring sprite variables
+
+#var wheelRotatePhase1 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel1.png")
+#var wheelRotatePhase2 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel2.png")
+#var wheelRotatePhase3 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel3.png")
+#var wheelRotatePhase4 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel4.png")
+#var wheelRotatePhase5 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel5.png")
+#var wheelRotatePhase6 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel6.png")
+#var wheelRotatePhase7 = preload("res://assets/sprites/playerSprites/outerWheel/outerWheel7.png")
+#
+#var wheelCycle = [
+	#wheelRotatePhase1, 
+	#wheelRotatePhase2,
+	#wheelRotatePhase3,
+	#wheelRotatePhase4,
+	#wheelRotatePhase5,
+	#wheelRotatePhase6,
+	#wheelRotatePhase7
+#]
+var wheelCycleIndex = 4
+
+	#endregion
+
+func handleSprites():
+	if wheelCycleIndex < 0:
+		wheelCycleIndex = 6
+	elif wheelCycleIndex > 6:
+		wheelCycleIndex = 0
+	
+	outerWheelSprite.speed_scale = (velocity.x / 100.0) * -1 + (velocity.y / 100.0) * -1
+
+#endregion
 
 
 #I'll have to rework this system like every five seconds bruh
@@ -283,7 +325,7 @@ func handleDashes():
 			
 			velocity = dashDirection * dashSpeed
 			dashing = true
-			$playerSprite.modulate = Color(0.0, 1.0, 1.0, 1.0)
+			#$playerSprite.modulate = Color(0.0, 1.0, 1.0, 1.0)
 			
 			playerGravity = Vector2(0,0)
 			await get_tree().create_timer(0.15).timeout
@@ -292,7 +334,7 @@ func handleDashes():
 			dashMomentum = dashDirection * 200
 			
 			velocity = Vector2(0,0)
-			$playerSprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			#$playerSprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			
 			if dashDirection != Vector2(0, 1):
 				slideDashDirection = floor(dashDirection[0])
@@ -374,7 +416,17 @@ func handleWallMechanics():
 	
 	if is_on_floor():
 		wallJumpMomentum = Vector2(0,0)
-	
 func wallJump(orientation):
 	playerGravity = Vector2(0,0)
 	wallJumpMomentum += Vector2((500*orientation), -600)
+
+#region | Basic attack script
+
+func handleAttackInput():
+	if Input.is_action_just_pressed('click'):
+		var angleOf = get_local_mouse_position().angle()
+		var spawnedProjectile = basicBullet.instantiate()
+		get_node('/root/testingEnv').add_child(spawnedProjectile)
+		spawnedProjectile.initiate(angleOf, global_position, get_global_mouse_position())
+
+#endregion

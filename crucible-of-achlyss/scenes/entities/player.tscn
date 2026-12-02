@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://cv8qxjq2xxfjy"]
 
 [ext_resource type="Script" uid="uid://clqwrhmobkm1v" path="res://scripts/entities/player.gd" id="1_b0kkn"]
-[ext_resource type="Texture2D" uid="uid://dosgi6hi8lxke" path="res://assets/sprites/playerSprites/playerDefault.png" id="2_08t41"]
+[ext_resource type="Texture2D" uid="uid://dvcq2dfb5y4lv" path="res://assets/sprites/playerSprites/outerWheel/outerWheel1.png" id="2_73kkf"]
+[ext_resource type="Texture2D" uid="uid://bqocjqiyj6444" path="res://assets/sprites/playerSprites/outerWheel/outerWheel2.png" id="3_n5sgd"]
+[ext_resource type="Texture2D" uid="uid://by8mjbflkwio3" path="res://assets/sprites/playerSprites/outerWheel/outerWheel3.png" id="4_5ki56"]
+[ext_resource type="Texture2D" uid="uid://dd7v6podgfmmk" path="res://assets/sprites/playerSprites/outerWheel/outerWheel4.png" id="5_saib0"]
+[ext_resource type="Texture2D" uid="uid://4pwik15ythmo" path="res://assets/sprites/playerSprites/outerWheel/outerWheel5.png" id="6_ogpgs"]
+[ext_resource type="Texture2D" uid="uid://4kdqcstu3dyv" path="res://assets/sprites/playerSprites/outerWheel/outerWheel6.png" id="7_spk56"]
+[ext_resource type="Texture2D" uid="uid://duo0fwaqhlvd7" path="res://assets/sprites/playerSprites/outerWheel/outerWheel7.png" id="8_1yk18"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0kkn"]
 size = Vector2(32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4p34"]
-size = Vector2(32, 32)
+[sub_resource type="CircleShape2D" id="CircleShape2D_mt1bl"]
+radius = 17.0
 
 [sub_resource type="Curve" id="Curve_08t41"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34821433), 0.0, 0.0, 0, 0]
@@ -23,11 +29,29 @@ point_count = 2
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_08t41")
+"texture": ExtResource("2_73kkf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n5sgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5ki56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_saib0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ogpgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_spk56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1yk18")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1801331678]
@@ -48,7 +72,7 @@ visible = false
 shape = SubResource("RectangleShape2D_b0kkn")
 
 [node name="collisionShape" type="CollisionShape2D" parent="." unique_id=1189958589]
-shape = SubResource("RectangleShape2D_e4p34")
+shape = SubResource("CircleShape2D_mt1bl")
 
 [node name="coyoteFrames" type="Timer" parent="." unique_id=19113870]
 wait_time = 0.15
@@ -91,7 +115,6 @@ color = Color(1, 0.78431374, 0, 1)
 wait_time = 0.1
 one_shot = true
 
-[node name="playerSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
-position = Vector2(0, -15)
-scale = Vector2(2, 2)
+[node name="outerWheelSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
 sprite_frames = SubResource("SpriteFrames_ucweq")
+frame_progress = 0.09042016

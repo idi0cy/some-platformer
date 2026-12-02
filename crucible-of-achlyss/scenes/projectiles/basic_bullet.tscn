@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1cf6121cw16g"]
+
+[ext_resource type="Script" uid="uid://boxdt8x04s22c" path="res://scripts/projectiles/basic_bullet.gd" id="1_3574j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnykm"]
+size = Vector2(10, 10)
+
+[node name="BasicBullet" type="Node2D" unique_id=1005343513]
+script = ExtResource("1_3574j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=638856823]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="bulletHitbox" type="Area2D" parent="." unique_id=273529711]
+
+[node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
+shape = SubResource("RectangleShape2D_dnykm")
+
+[connection signal="body_entered" from="bulletHitbox" to="." method="_on_bullet_hitbox_body_entered"]

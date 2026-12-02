@@ -6,7 +6,7 @@
 [node name="testingEnv" type="Node2D" unique_id=1161666507]
 
 [node name="Player" parent="." unique_id=912380446 instance=ExtResource("1_4ckl3")]
-position = Vector2(429, -372)
+position = Vector2(105, 541)
 
 [node name="Platform" parent="." unique_id=304735604 instance=ExtResource("2_1xtuw")]
 position = Vector2(580, 671.00006)
@@ -17,7 +17,7 @@ position = Vector2(610, 586)
 scale = Vector2(3.16, 3.16)
 
 [node name="Platform3" parent="." unique_id=1167060760 instance=ExtResource("2_1xtuw")]
-position = Vector2(817, 393)
+position = Vector2(816.99994, 393)
 scale = Vector2(8.110894, 3.0253067)
 
 [node name="Platform4" parent="." unique_id=323399622 instance=ExtResource("2_1xtuw")]
@@ -65,7 +65,7 @@ position = Vector2(-1129.9999, 49.000015)
 scale = Vector2(0.8985673, 6.657856)
 
 [node name="Platform15" parent="." unique_id=661860950 instance=ExtResource("2_1xtuw")]
-position = Vector2(-969, 263)
+position = Vector2(-970, 281)
 scale = Vector2(3.3374271, 12.661387)
 
 [node name="Platform16" parent="." unique_id=1122382130 instance=ExtResource("2_1xtuw")]
@@ -73,5 +73,5 @@ position = Vector2(-810.9999, -169.99998)
 scale = Vector2(0.899, 3)
 
 [node name="Platform17" parent="." unique_id=1755740716 instance=ExtResource("2_1xtuw")]
-position = Vector2(563.00006, 187.99998)
+position = Vector2(563, 188)
 scale = Vector2(0.899, 3)
