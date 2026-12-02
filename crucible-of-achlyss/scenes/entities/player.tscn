@@ -107,6 +107,8 @@ color = Color(1, 0.78431374, 0, 1)
 sprite_frames = SubResource("SpriteFrames_ucweq")
 frame_progress = 0.09042016
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812181744]
+
 [node name="attackCooldown" type="Timer" parent="." unique_id=579910299]
 wait_time = 0.15
 one_shot = true

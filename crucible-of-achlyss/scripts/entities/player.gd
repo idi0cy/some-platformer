@@ -71,12 +71,7 @@ func _ready() -> void:
 	slideParticles.emitting = false
 	clingingParticles.emitting = false
 
-var A = 100
-var B = 200
-
 func _process(delta: float) -> void:
-	A = A + (B - A) * 0.2
-	
 	if !(is_on_floor()):
 		if !dashing && !clinging && !jumping && !slideStopHopping:
 			playerGravity += get_gravity() * delta
