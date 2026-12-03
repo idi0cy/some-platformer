@@ -35,16 +35,16 @@ func pathfind():
 		var callbackPing = space_state.intersect_ray(ray)
 		
 		if callbackPing:
-			targetPos = callbackPing.position
-			running = false
+			if callbackPing.collider is StaticBody2D:
+				targetPos = callbackPing.position
+				running = false
 		
 		count += 1
 		if count > 1000:
 			running = false
 
 func damage():
-	print('I am taking damage!')
-	health -= 10
+	health -= 25
 	
 	if health <= 0:
 		self.call_deferred('queue_free')
