@@ -63,7 +63,6 @@ var clingEntrySpeed = 0
 #endregion
 
 func _ready() -> void:
-	#setting up everything
 	outerWheelSprite.show()
 	outerWheelSprite.play()
 	
@@ -121,7 +120,7 @@ func handleSprites():
 #endregion
 
 
-#I'll have to rework this system like every five seconds bruh
+##I'll have to rework this system like every five seconds bruh
 func handleMomentum():
 	
 	if !dashing && !sliding:
@@ -217,7 +216,6 @@ func jump():
 	slideParticles.emitting = false
 func shortJump():
 	slideStopHopMomentum += slideStopHopPower
-	#jumpMomentum -= (jumpPower - 150)
 	sliding = false
 	slideParticles.emitting = false
 
@@ -363,7 +361,6 @@ func handleWallMechanics():
 	if clinging == true && abs(velocity.y) == velocity.y && velocity.y > 100:
 		clingingParticles.emitting = true
 	else:
-		#playerGravity = Vector2(0,0)
 		clingingParticles.emitting = false
 	
 	if clinging:
@@ -380,7 +377,6 @@ func handleWallMechanics():
 					clingEntrySpeed -= 4
 				else:
 					clingEntrySpeed += 4
-		#velocity.y = clingEntrySpeed
 		
 	if Input.is_action_just_pressed("space") && is_on_wall():
 		var directionX = get_wall_normal()[0] * -1
