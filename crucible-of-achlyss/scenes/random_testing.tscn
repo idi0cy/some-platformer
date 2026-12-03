@@ -78,4 +78,4 @@ position = Vector2(563, 188)
 scale = Vector2(0.899, 3)
 
 [node name="GenericEnemy" parent="." unique_id=950333982 instance=ExtResource("3_mjydc")]
-position = Vector2(-721, 286)
+position = Vector2(1626, 366)

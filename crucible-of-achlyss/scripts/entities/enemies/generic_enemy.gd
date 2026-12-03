@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #region | Initial declarations
 
-@onready var raytrace = get_node('raytrace')
+var targetPos = Vector2(0,0)
 
 #endregion
 
@@ -11,20 +11,14 @@ func _ready() -> void:
 	rhythm()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	
+	if targetPos != Vector2(0,0):
+		global_position = global_position.lerp(targetPos, 0.05)
+	
 	pass
-	
-	move_and_slide()
-	
-	var space_state = get_world_2d().direct_space_state
-	var ray = PhysicsRayQueryParameters2D.create(Vector2(0,0), global_position)
-	var callbackPing = space_state.intersect_ray(ray)
-	
-	if callbackPing:
-		print(callbackPing.collider)
 
 func rhythm():
-	##I hope this is how you spell that word
 	await get_tree().create_timer(randi_range(3,5)).timeout
 	pathfind()
 	rhythm()
@@ -33,5 +27,21 @@ func pathfind():
 	pass
 	##I'm going to have to code some weird pathfinding for these stupid enemies.
 	##might have to mess with some raytracing
-	#print(raytrace.is_colliding())
+	var running = true
+	var count = 0
 	
+	while running:
+		var space_state = get_world_2d().direct_space_state
+		var ray = PhysicsRayQueryParameters2D.create(global_position, Vector2(randi_range(-250, 250),randi_range(-250, 250)) + global_position)
+		ray.exclude = [self]
+		var callbackPing = space_state.intersect_ray(ray)
+		
+		if callbackPing:
+			print(callbackPing)
+			targetPos = callbackPing.position
+			
+			running = false
+		
+		count += 1
+		if count > 1000:
+			running = false

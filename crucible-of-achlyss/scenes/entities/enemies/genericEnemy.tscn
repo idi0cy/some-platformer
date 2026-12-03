@@ -33,6 +33,3 @@ offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
 color = Color(0.9286153, 0.2644473, 0, 1)
-
-[node name="raytrace" type="RayCast2D" parent="." unique_id=2082768610]
-target_position = Vector2(100, 100)
