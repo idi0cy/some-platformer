@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cv8qxjq2xxfjy" path="res://scenes/entities/player.tscn" id="1_4ckl3"]
 [ext_resource type="PackedScene" uid="uid://bh6lyqabmwv2q" path="res://scenes/objects/platform.tscn" id="2_1xtuw"]
+[ext_resource type="PackedScene" uid="uid://bhn5p7m0qt6sh" path="res://scenes/entities/enemies/genericEnemy.tscn" id="3_mjydc"]
 
 [node name="testingEnv" type="Node2D" unique_id=1161666507]
 
@@ -75,3 +76,6 @@ scale = Vector2(0.899, 3)
 [node name="Platform17" parent="." unique_id=1755740716 instance=ExtResource("2_1xtuw")]
 position = Vector2(563, 188)
 scale = Vector2(0.899, 3)
+
+[node name="GenericEnemy" parent="." unique_id=950333982 instance=ExtResource("3_mjydc")]
+position = Vector2(-721, 286)
