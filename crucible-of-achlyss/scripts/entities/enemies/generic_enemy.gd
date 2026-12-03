@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
 #region | Initial declarations
-
 var targetPos = Vector2(0,0)
 
+var health = 100
 #endregion
 
 
@@ -41,3 +41,11 @@ func pathfind():
 		count += 1
 		if count > 1000:
 			running = false
+
+func damage():
+	print('I am taking damage!')
+	health -= 10
+	
+	if health <= 0:
+		self.call_deferred('queue_free')
+	

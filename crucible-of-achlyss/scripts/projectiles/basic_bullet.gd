@@ -19,4 +19,6 @@ func _process(_delta: float) -> void:
 
 func _on_bullet_hitbox_body_entered(body: Node2D) -> void:
 	if body != avoid && body != self:
+		if body is CharacterBody2D:
+			body.damage()
 		self.call_deferred('queue_free')
