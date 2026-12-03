@@ -10,6 +10,7 @@ size = Vector2(16, 16)
 script = ExtResource("1_3574j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1218616327]
+z_index = -1
 position = Vector2(8.34465e-07, 0)
 scale = Vector2(0.12500001, 0.12499999)
 texture = ExtResource("2_rr2bg")

@@ -15,7 +15,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
-size = Vector2(32, 32)
+size = Vector2(24, 24)
 
 [node name="GenericEnemy" type="CharacterBody2D" unique_id=950333982]
 script = ExtResource("1_ry7r0")
@@ -28,8 +28,8 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1994956251]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
 color = Color(0.9286153, 0.2644473, 0, 1)

@@ -1,11 +1,13 @@
 extends CharacterBody2D
 
 var speed = 600
+var avoid
 
-func initiate(orientation, location):
+func initiate(orientation, location, player):
 	$lifetime.start()
 	global_rotation = orientation
 	global_position = location
+	avoid = player
 
 func _process(_delta: float) -> void:
 	velocity = speed * transform.x
@@ -16,5 +18,5 @@ func _process(_delta: float) -> void:
 	move_and_slide()
 
 func _on_bullet_hitbox_body_entered(body: Node2D) -> void:
-	if body is StaticBody2D:
+	if body != avoid && body != self:
 		self.call_deferred('queue_free')

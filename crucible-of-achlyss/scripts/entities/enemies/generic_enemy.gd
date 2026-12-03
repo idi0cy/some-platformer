@@ -10,23 +10,21 @@ var targetPos = Vector2(0,0)
 func _ready() -> void:
 	rhythm()
 
-
 func _process(_delta: float) -> void:
 	
 	if targetPos != Vector2(0,0):
 		global_position = global_position.lerp(targetPos, 0.05)
 	
-	pass
+	velocity = Vector2(0,0)
+	
+	move_and_slide()
 
 func rhythm():
-	await get_tree().create_timer(randi_range(3,5)).timeout
+	await get_tree().create_timer(randi_range(2,3)).timeout
 	pathfind()
 	rhythm()
 
 func pathfind():
-	pass
-	##I'm going to have to code some weird pathfinding for these stupid enemies.
-	##might have to mess with some raytracing
 	var running = true
 	var count = 0
 	
@@ -37,9 +35,7 @@ func pathfind():
 		var callbackPing = space_state.intersect_ray(ray)
 		
 		if callbackPing:
-			print(callbackPing)
 			targetPos = callbackPing.position
-			
 			running = false
 		
 		count += 1
