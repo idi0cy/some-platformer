@@ -28,6 +28,8 @@ var jumpPower = 1000
 const slideStopHopPower = 500
 const dashSpeed = 1250 + speed
 
+var dead = false
+
 var momentum = Vector2(0,0)
 var leftRightPlayer = 0
 var leftRightValue = 0
@@ -99,7 +101,10 @@ func _process(delta: float) -> void:
 	
 	handleSlides()
 	handleJumps()
-	handleMomentum()
+	
+	if !dead:
+		handleMomentum()
+	
 	handleDashes()
 	handleWallMechanics()
 	
@@ -407,3 +412,6 @@ func handleAttackInput():
 		attackCooldown.start()
 
 #endregion
+
+func die():
+	dead = true

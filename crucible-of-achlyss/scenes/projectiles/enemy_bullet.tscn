@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://drf2w5i1my076"]
+
+[ext_resource type="Script" uid="uid://bkxw886cvk440" path="res://scripts/projectiles/enemy_bullet.gd" id="1_np37p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnykm"]
+size = Vector2(16, 16)
+
+[node name="enemyBullet" type="CharacterBody2D" unique_id=1482336390]
+script = ExtResource("1_np37p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=323030028]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="bulletHitbox" type="Area2D" parent="." unique_id=273529711]
+
+[node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
+shape = SubResource("RectangleShape2D_dnykm")
+
+[node name="lifetime" type="Timer" parent="." unique_id=2048666499]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="bulletHitbox" to="." method="_on_bullet_hitbox_body_entered"]
