@@ -35,7 +35,14 @@ func pathfind():
 	
 	while running:
 		var space_state = get_world_2d().direct_space_state
-		var ray = PhysicsRayQueryParameters2D.create(global_position, Vector2(randi_range(-250, 250),randi_range(-250, 250)) + global_position)
+		
+		var vector1 = randi_range(-250,250)
+		var vector2 = pow(62500 - pow(vector1, 2), 0.5)
+		if randi_range(0,1) == 1:
+			vector2 *= -1
+		var finalVector = Vector2(vector1, vector2)
+		
+		var ray = PhysicsRayQueryParameters2D.create(global_position, finalVector + global_position)
 		ray.exclude = [self]
 		var callbackPing = space_state.intersect_ray(ray)
 		
@@ -45,7 +52,7 @@ func pathfind():
 				running = false
 		
 		count += 1
-		if count > 1000:
+		if count > 360:
 			running = false
 
 func detectPlayer():
@@ -59,7 +66,6 @@ func detectPlayer():
 func damage():
 	health -= 25
 	pathfind()
-	
 	if health <= 0:
 		self.call_deferred('queue_free')
 
