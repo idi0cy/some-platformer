@@ -400,7 +400,6 @@ func wallJump(orientation):
 	wallJumpMomentum += Vector2((500*orientation), -600)
 
 #region | Basic attack script
-
 func handleAttackInput():
 	if Input.is_action_just_pressed('click') && attackCooldown.is_stopped():
 		var angleOf = get_local_mouse_position().angle()
@@ -409,7 +408,6 @@ func handleAttackInput():
 		spawnedProjectile.initiate(angleOf, global_position, self)
 		
 		attackCooldown.start()
-
 #endregion
 
 func die():

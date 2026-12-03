@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 var speed = 600
 var avoid
 
