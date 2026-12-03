@@ -402,7 +402,6 @@ func wallJump(orientation):
 #region | Basic attack script
 
 func handleAttackInput():
-	
 	if Input.is_action_just_pressed('click') && attackCooldown.is_stopped():
 		var angleOf = get_local_mouse_position().angle()
 		var spawnedProjectile = basicBullet.instantiate()

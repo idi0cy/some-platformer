@@ -18,6 +18,8 @@ scale = Vector2(0.12500001, 0.12499999)
 texture = ExtResource("2_rr2bg")
 
 [node name="bulletHitbox" type="Area2D" parent="." unique_id=273529711]
+collision_layer = 3
+collision_mask = 3
 
 [node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
 shape = SubResource("RectangleShape2D_dnykm")
