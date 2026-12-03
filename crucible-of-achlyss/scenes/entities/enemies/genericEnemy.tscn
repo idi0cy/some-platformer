@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bhn5p7m0qt6sh"]
+
+[ext_resource type="Texture2D" uid="uid://dascdvagik00h" path="res://assets/sprites/playerSprites/outerWheel/playerAttempt3.png" id="1_i8omy"]
+[ext_resource type="Script" uid="uid://c1vseftwv50cb" path="res://scripts/entities/enemies/generic_enemy.gd" id="1_ry7r0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i8omy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(32, 32)
+
+[node name="GenericEnemy" type="CharacterBody2D" unique_id=950333982]
+script = ExtResource("1_ry7r0")
+
+[node name="basicEnemySprite" type="AnimatedSprite2D" parent="." unique_id=934262801]
+visible = false
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=613751319]
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1994956251]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.9286153, 0.2644473, 0, 1)

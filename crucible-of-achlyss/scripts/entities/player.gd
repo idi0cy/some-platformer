@@ -279,6 +279,10 @@ func handleSlides():
 			slideParticles.emitting = false
 	if sliding:
 		velocity.x = slideSpeed
+		
+	if sliding && (velocity.x > -15 && velocity.x < 15):
+		sliding = false
+		slideParticles.emitting = false
 
 
 
@@ -401,6 +405,5 @@ func handleAttackInput():
 		spawnedProjectile.initiate(angleOf, global_position)
 		
 		attackCooldown.start()
-	
 
 #endregion

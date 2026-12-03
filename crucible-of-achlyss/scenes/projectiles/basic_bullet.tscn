@@ -6,14 +6,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dnykm"]
 size = Vector2(16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(16, 16)
-
-[node name="BasicBullet" type="Node2D" unique_id=1005343513]
+[node name="BasicBullet" type="CharacterBody2D" unique_id=1482336390]
 script = ExtResource("1_3574j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1218616327]
-z_index = -1
 position = Vector2(8.34465e-07, 0)
 scale = Vector2(0.12500001, 0.12499999)
 texture = ExtResource("2_rr2bg")
@@ -23,11 +19,8 @@ texture = ExtResource("2_rr2bg")
 [node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
 shape = SubResource("RectangleShape2D_dnykm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1028208996]
-shape = SubResource("RectangleShape2D_g4v7s")
-
 [node name="lifetime" type="Timer" parent="." unique_id=2048666499]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 
 [connection signal="body_entered" from="bulletHitbox" to="." method="_on_bullet_hitbox_body_entered"]
