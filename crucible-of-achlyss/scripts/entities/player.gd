@@ -28,6 +28,7 @@ var jumpPower = 1000
 const slideStopHopPower = 500
 const dashSpeed = 1250 + speed
 
+var health = 100
 var dead = false
 
 var momentum = Vector2(0,0)
@@ -103,13 +104,15 @@ func _process(delta: float) -> void:
 	
 	if !dead:
 		handleMomentum()
-	
-	handleDashes()
-	handleWallMechanics()
+		handleDashes()
+		handleWallMechanics()
 	
 	handleSprites()
 	
 	move_and_slide()
+	
+	manageDeath()
+	print(dead)
 
 
 #region | Sprite Logic
@@ -406,8 +409,12 @@ func handleAttackInput():
 		attackCooldown.start()
 #endregion
 
-func damage():
-	pass
+func damage(amount):
+	health -= amount
+
+func manageDeath():
+	if health <= 0:
+		die()
 
 func die():
 	dead = true

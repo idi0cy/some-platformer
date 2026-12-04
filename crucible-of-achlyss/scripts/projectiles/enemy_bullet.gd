@@ -20,7 +20,6 @@ func _process(delta: float) -> void:
 
 func _on_bullet_hitbox_body_entered(body: Node2D) -> void:
 	if body != avoid && body != self:
-		print("AAAAAAAAAA")
 		if body is CharacterBody2D:
-			body.damage()
+			body.damage(10)
 		self.call_deferred('queue_free')
