@@ -122,13 +122,13 @@ amount = 24
 lifetime = 1.5
 explosiveness = 0.95
 emission_shape = 6
-emission_ring_inner_radius = 0.8
-emission_ring_radius = 1.0
+emission_ring_inner_radius = 24.0
+emission_ring_radius = 24.0
 gravity = Vector2(0, 0)
 radial_accel_min = 50.0
 radial_accel_max = 50.0
 scale_amount_min = 5.0
-scale_amount_max = 5.0
+scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_c5rqy")
 color_ramp = SubResource("Gradient_dnykm")
 
