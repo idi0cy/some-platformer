@@ -76,4 +76,7 @@ func manageAttacks():
 		attackCooldown.start()
 		for i in 3:
 			var bullet = myBullet.instantiate()
-			print(get_node('/root').get_children()[0])
+			var angle = (player.global_position - global_position).angle()
+			
+			get_node('/root').get_children()[0].add_child(bullet)
+			bullet.initiate(angle, global_position, self)

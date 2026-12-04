@@ -3,11 +3,11 @@ extends CharacterBody2D
 var speed = 600
 var avoid
 
-func initiate(orientation, location, player):
+func initiate(orientation, location, enemyOrigin):
 	$lifetime.start()
 	global_rotation = orientation
 	global_position = location
-	avoid = player
+	avoid = enemyOrigin
 
 func _process(_delta: float) -> void:
 	velocity = speed * transform.x
