@@ -65,8 +65,8 @@ func detectPlayer():
 	else:
 		targetSpotted = false
 
-func damage():
-	health -= 25
+func damage(amount):
+	health -= amount
 	pathfind()
 	if health <= 0:
 		self.call_deferred('queue_free')
@@ -76,7 +76,9 @@ func manageAttacks():
 		attackCooldown.start()
 		for i in 3:
 			var bullet = myBullet.instantiate()
-			var angle = (player.global_position - global_position).angle()
+			var angle = ((player.global_position + Vector2(0,-50)) - global_position).angle()
 			
 			get_node('/root').get_children()[0].add_child(bullet)
 			bullet.initiate(angle, global_position, self)
+			
+			await get_tree().create_timer(0.25).timeout

@@ -406,5 +406,8 @@ func handleAttackInput():
 		attackCooldown.start()
 #endregion
 
+func damage():
+	pass
+
 func die():
 	dead = true
