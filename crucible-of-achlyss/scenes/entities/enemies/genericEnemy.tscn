@@ -17,6 +17,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(24, 24)
 
+[sub_resource type="Curve" id="Curve_ry7r0"]
+_data = [Vector2(0, 0.50000006), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wcucv"]
+offsets = PackedFloat32Array(0, 0.99, 1)
+colors = PackedColorArray(0.36862746, 0, 0.52156866, 1, 0.91764706, 0, 0.91764706, 1, 1, 1, 1, 1)
+
 [node name="GenericEnemy" type="CharacterBody2D" unique_id=950333982]
 collision_layer = 2
 collision_mask = 2
@@ -40,12 +48,24 @@ color = Color(0.9286153, 0.2644473, 0, 1)
 target_position = Vector2(-200, 0)
 
 [node name="attackCooldown" type="Timer" parent="." unique_id=1250998587]
-wait_time = 3.0
+wait_time = 4.0
 one_shot = true
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2129970639]
+[node name="chargeUpParticles" type="CPUParticles2D" parent="." unique_id=1289007853]
+emitting = false
+amount = 64
+lifetime = 2.8
 one_shot = true
-speed_scale = 0.0
-explosiveness = 1.0
-spread = 0.0
+explosiveness = 0.4
+randomness = 0.5
+emission_shape = 6
+emission_ring_inner_radius = 46.0
+emission_ring_radius = 48.0
+gravity = Vector2(0, 0)
+radial_accel_min = -12.5
+radial_accel_max = -12.5
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_ry7r0")
 color = Color(1, 0, 1, 1)
+color_ramp = SubResource("Gradient_wcucv")
