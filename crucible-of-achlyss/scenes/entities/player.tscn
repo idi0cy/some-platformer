@@ -118,8 +118,10 @@ frame_progress = 0.09042016
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812181744]
 
 [node name="deathParticles" type="CPUParticles2D" parent="." unique_id=56563456]
-amount = 24
+emitting = false
+amount = 16
 lifetime = 1.5
+one_shot = true
 explosiveness = 0.95
 emission_shape = 6
 emission_ring_inner_radius = 24.0

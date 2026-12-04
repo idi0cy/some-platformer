@@ -14,6 +14,7 @@ extends CharacterBody2D
 
 @onready var slideParticles = get_node('slideParticles')
 @onready var clingingParticles = get_node('clingingParticles')
+@onready var deathParticles = get_node('deathParticles')
 
 @onready var basicBullet = load('res://scenes/projectiles/basic_bullet.tscn')
 
@@ -97,12 +98,12 @@ func _process(delta: float) -> void:
 	else:
 		slideStopHopping = false
 	
-	handleAttackInput()
-	
-	handleSlides()
-	handleJumps()
-	
 	if !dead:
+		handleAttackInput()
+		
+		handleSlides()
+		handleJumps()
+		
 		handleMomentum()
 		handleDashes()
 		handleWallMechanics()
@@ -413,11 +414,12 @@ func damage(amount):
 	health -= amount
 
 func manageDeath():
-	if health <= 0:
+	if health <= 0 && !dead:
 		die()
 
 func die():
 	dead = true
-	while scale[0] > 0.1:
-		scale = scale.lerp(Vector2(0,0), 0.1)
+	outerWheelSprite.scale = Vector2(0,0)
 	scale = Vector2(0,0)
+	deathParticles.scale = Vector2(1,1)
+	deathParticles.emitting = true
