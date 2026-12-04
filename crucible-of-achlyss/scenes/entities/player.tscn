@@ -54,6 +54,14 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Curve" id="Curve_c5rqy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65546215, 0.9912281), 0.0, 0.0, 0, 0, Vector2(1, 0.026315808), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_dnykm"]
+offsets = PackedFloat32Array(0.4902439, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 1, 1, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1801331678]
 script = ExtResource("1_b0kkn")
 
@@ -108,6 +116,21 @@ sprite_frames = SubResource("SpriteFrames_ucweq")
 frame_progress = 0.09042016
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812181744]
+
+[node name="deathParticles" type="CPUParticles2D" parent="." unique_id=56563456]
+amount = 24
+lifetime = 1.5
+explosiveness = 0.95
+emission_shape = 6
+emission_ring_inner_radius = 0.8
+emission_ring_radius = 1.0
+gravity = Vector2(0, 0)
+radial_accel_min = 50.0
+radial_accel_max = 50.0
+scale_amount_min = 5.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_c5rqy")
+color_ramp = SubResource("Gradient_dnykm")
 
 [node name="attackCooldown" type="Timer" parent="." unique_id=579910299]
 wait_time = 0.15

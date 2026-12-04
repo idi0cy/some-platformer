@@ -112,7 +112,7 @@ func _process(delta: float) -> void:
 	move_and_slide()
 	
 	manageDeath()
-	print(dead)
+
 
 
 #region | Sprite Logic
@@ -418,3 +418,6 @@ func manageDeath():
 
 func die():
 	dead = true
+	while scale[0] > 0.1:
+		scale = scale.lerp(Vector2(0,0), 0.1)
+	scale = Vector2(0,0)
