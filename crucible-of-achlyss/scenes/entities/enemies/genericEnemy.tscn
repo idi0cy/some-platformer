@@ -42,3 +42,10 @@ target_position = Vector2(-200, 0)
 [node name="attackCooldown" type="Timer" parent="." unique_id=1250998587]
 wait_time = 3.0
 one_shot = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2129970639]
+one_shot = true
+speed_scale = 0.0
+explosiveness = 1.0
+spread = 0.0
+color = Color(1, 0, 1, 1)

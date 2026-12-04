@@ -85,3 +85,6 @@ position = Vector2(487, 196)
 
 [node name="GenericEnemy3" parent="." unique_id=505772977 instance=ExtResource("3_mjydc")]
 position = Vector2(811, 583)
+
+[node name="GenericEnemy4" parent="." unique_id=1898768901 instance=ExtResource("3_mjydc")]
+position = Vector2(-800, 232)

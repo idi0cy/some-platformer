@@ -6,6 +6,8 @@ extends CharacterBody2D
 ## Remember to always put the player first. Not like be nice to them, but like just put the node at the front.
 @onready var player = get_node('/root').get_children()[0].get_children()[0]
 
+@onready var myBullet = preload('res://scenes/projectiles/enemy_bullet.tscn')
+
 var targetPos = Vector2(0,0)
 var health = 100
 var targetSpotted = false
@@ -72,4 +74,6 @@ func damage():
 func manageAttacks():
 	if targetSpotted && attackCooldown.is_stopped():
 		attackCooldown.start()
-		print('oooh this is the shooting call!')
+		for i in 3:
+			var bullet = myBullet.instantiate()
+			print(get_node('/root').get_children()[0])
