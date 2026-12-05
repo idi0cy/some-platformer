@@ -54,11 +54,6 @@ shape = SubResource("CircleShape2D_1ex1p")
 
 [node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
 sprite_frames = SubResource("SpriteFrames_fw1a2")
-frame_progress = 0.12686844
+frame_progress = 0.6152613
 
-[node name="soulLight" type="DirectionalLight2D" parent="." unique_id=1152827289]
-visible = false
-color = Color(0.6478698, 0.647077, 0.22802165, 1)
-energy = 0.1
-height = 1.0
-max_distance = 50.0
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1784489757]
