@@ -107,6 +107,8 @@ func _process(delta: float) -> void:
 		handleMomentum()
 		handleDashes()
 		handleWallMechanics()
+	else:
+		velocity = Vector2(0,0)
 	
 	handleSprites()
 	

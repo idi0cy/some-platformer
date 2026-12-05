@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://77miyomoay8s"]
+
+[ext_resource type="Texture2D" uid="uid://dxwdyqv6ov2ma" path="res://assets/sprites/free_soul_sprites/fire_frame_1.png" id="1_1ex1p"]
+[ext_resource type="Texture2D" uid="uid://dgfgnlgx42g6v" path="res://assets/sprites/free_soul_sprites/fire_frame_2.png" id="2_4r1na"]
+[ext_resource type="Texture2D" uid="uid://caac2fptgmadb" path="res://assets/sprites/free_soul_sprites/fire_frame_3.png" id="3_wykb4"]
+[ext_resource type="Texture2D" uid="uid://bjr0bq1ik0qku" path="res://assets/sprites/free_soul_sprites/fire_frame_4.png" id="4_8olbe"]
+[ext_resource type="Texture2D" uid="uid://cch8tnwevvy8c" path="res://assets/sprites/free_soul_sprites/fire_frame_5.png" id="5_nxgvs"]
+[ext_resource type="Texture2D" uid="uid://qvikf3x615c8" path="res://assets/sprites/free_soul_sprites/fire_frame_6.png" id="6_dicx6"]
+[ext_resource type="Texture2D" uid="uid://jchl1apjl1di" path="res://assets/sprites/free_soul_sprites/fire_frame_7.png" id="7_jjxex"]
+[ext_resource type="Texture2D" uid="uid://d2dpxerm55qoe" path="res://assets/sprites/free_soul_sprites/fire_frame_8.png" id="8_1m3b3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ex1p"]
+radius = 9.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fw1a2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1ex1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4r1na")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wykb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8olbe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nxgvs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dicx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jjxex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1m3b3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="FreeSoul" type="Node2D" unique_id=86125065]
+z_index = 2
+
+[node name="detectionRange" type="Area2D" parent="." unique_id=233677870]
+
+[node name="region" type="CollisionShape2D" parent="detectionRange" unique_id=377185019]
+shape = SubResource("CircleShape2D_1ex1p")
+
+[node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
+sprite_frames = SubResource("SpriteFrames_fw1a2")
+frame_progress = 0.12686844
+
+[node name="soulLight" type="DirectionalLight2D" parent="." unique_id=1152827289]
+visible = false
+color = Color(0.6478698, 0.647077, 0.22802165, 1)
+energy = 0.1
+height = 1.0
+max_distance = 50.0

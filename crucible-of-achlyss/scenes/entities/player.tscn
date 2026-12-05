@@ -55,8 +55,8 @@ animations = [{
 }]
 
 [sub_resource type="Curve" id="Curve_c5rqy"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65546215, 0.9912281), 0.0, 0.0, 0, 0, Vector2(1, 0.026315808), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.05485232, 1), 0.0, 0.0, 0, 0, Vector2(0.65546215, 0.9912281), 0.0, 0.0, 0, 0, Vector2(1, 0.026315808), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="Gradient" id="Gradient_dnykm"]
 offsets = PackedFloat32Array(0.4902439, 1)
@@ -119,10 +119,10 @@ frame_progress = 0.09042016
 
 [node name="deathParticles" type="CPUParticles2D" parent="." unique_id=56563456]
 emitting = false
-amount = 16
+amount = 32
 lifetime = 1.5
 one_shot = true
-explosiveness = 0.95
+explosiveness = 1.0
 emission_shape = 6
 emission_ring_inner_radius = 24.0
 emission_ring_radius = 24.0
