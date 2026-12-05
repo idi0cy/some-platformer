@@ -150,14 +150,3 @@ one_shot = true
 [node name="inputBuffer" type="Timer" parent="." unique_id=1691522915]
 wait_time = 0.1
 one_shot = true
-
-[node name="UIcanvas" type="CanvasLayer" parent="." unique_id=1644892508]
-layer = 10
-follow_viewport_enabled = true
-
-[node name="Button" type="Button" parent="UIcanvas" unique_id=1279337840]
-offset_left = -362.0
-offset_top = 140.0
-offset_right = -275.0
-offset_bottom = 171.0
-text = "SDFSDFSD"
