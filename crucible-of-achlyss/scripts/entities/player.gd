@@ -422,6 +422,5 @@ func manageDeath():
 func die():
 	dead = true
 	outerWheelSprite.scale = Vector2(0,0)
-	scale = Vector2(0,0)
 	deathParticles.scale = Vector2(1,1)
 	deathParticles.emitting = true

@@ -118,6 +118,7 @@ frame_progress = 0.09042016
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812181744]
 
 [node name="deathParticles" type="CPUParticles2D" parent="." unique_id=56563456]
+z_index = 256
 emitting = false
 amount = 32
 lifetime = 1.5
@@ -149,3 +150,14 @@ one_shot = true
 [node name="inputBuffer" type="Timer" parent="." unique_id=1691522915]
 wait_time = 0.1
 one_shot = true
+
+[node name="UIcanvas" type="CanvasLayer" parent="." unique_id=1644892508]
+layer = 10
+follow_viewport_enabled = true
+
+[node name="Button" type="Button" parent="UIcanvas" unique_id=1279337840]
+offset_left = -362.0
+offset_top = 140.0
+offset_right = -275.0
+offset_bottom = 171.0
+text = "SDFSDFSD"
