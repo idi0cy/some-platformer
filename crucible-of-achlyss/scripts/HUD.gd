@@ -15,6 +15,7 @@ func _process(_delta: float) -> void:
 func manageHealthBar():
 	if (healthBar.value >= player.health + 1):
 		healthBar.value = player.health
+		healthBarBacking.modulate = Color(1, 1, 1)
 	elif (healthBar.value <= player.health -1):
 		healthBar.value += 1
 	else:
@@ -31,3 +32,6 @@ func manageHealthBar():
 		healthLabel.text = str(int(player.health))
 	else:
 		healthLabel.text = "100" + " + [color=magenta]" + str(int(player.health - 100)) + "[/color]"
+
+func healthbarSoulFlash():
+	healthBarBacking.modulate = Color(1.0, 0.573, 1.0, 1.0)

@@ -3,6 +3,7 @@ extends CharacterBody2D
 #region | Setting up initial variables
 
 @onready var outerWheelSprite = get_node('outerWheelSprite')
+@onready var HUD = get_node('../HUD')
 
 @onready var hitbox = get_node('hitbox')
 @onready var hurtbox = get_node('hurtbox')
@@ -98,6 +99,9 @@ func _process(delta: float) -> void:
 		slideStopHopping = true
 	else:
 		slideStopHopping = false
+	
+	if health < 0:
+		health = 0
 	
 	if !dead:
 		handleAttackInput()
@@ -430,8 +434,9 @@ func healthOverflow():
 	elif health > 100:
 		health = 100
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(2).timeout
 	healthOverflow()
 
 func collectSoul(soulValue):
 	health += soulValue
+	HUD.healthbarSoulFlash()

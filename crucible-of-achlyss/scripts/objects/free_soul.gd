@@ -19,7 +19,6 @@ func initiate(value, location):
 	targetPosition = location
 	originalPosition = location
 	global_position = location
-	print(originalPosition)
 
 func bobbing():
 	sprite.position += Vector2(randi_range(-1, 1), randi_range(-1, 1))
@@ -41,7 +40,6 @@ func _process(delta: float) -> void:
 			call_deferred('queue_free')
 	if chasing:
 		var orientation = position.direction_to(get_global_mouse_position())
-		print(orientation)
 		targetPosition = originalPosition + (orientation * 5)
 		global_position = global_position.lerp(targetPosition, 0.1)
 	else:
