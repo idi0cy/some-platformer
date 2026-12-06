@@ -7,9 +7,9 @@ extends CanvasLayer
 @onready var player = get_node('../Player')
 
 func _ready() -> void:
-	pass
+	show()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	manageHealthBar()
 
 func manageHealthBar():
@@ -27,9 +27,7 @@ func manageHealthBar():
 	else:
 		healthBarBacking.value = player.health
 	
-	if player.health > 100:
-		healthLabel.modulate = Color(1.0, 0.314, 1.0, 1.0)
+	if player.health <= 100:
+		healthLabel.text = str(int(player.health))
 	else:
-		healthLabel.modulate = Color(1.0, 1.0, 1.0, 1.0)
-	
-	healthLabel.text = str(player.health)
+		healthLabel.text = "100" + " + [color=magenta]" + str(int(player.health - 100)) + "[/color]"

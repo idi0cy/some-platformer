@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var chargeUpParticles = get_node('chargeUpParticles')
 
 @onready var myBullet = preload('res://scenes/projectiles/enemy_bullet.tscn')
+@onready var freeSoul = load('res://scenes/objects/free_soul.tscn')
 
 var targetPos = Vector2(0,0)
 var health = 100
@@ -71,6 +72,10 @@ func damage(amount):
 	health -= amount
 	pathfind()
 	if health <= 0:
+		var freeSoulInstance = freeSoul.instantiate()
+		get_node('/root').get_children()[0].add_child(freeSoulInstance)
+		freeSoulInstance.initiate(25, global_position)
+		
 		self.call_deferred('queue_free')
 
 func manageAttacks():

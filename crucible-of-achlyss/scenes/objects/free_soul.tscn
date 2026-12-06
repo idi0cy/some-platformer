@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_4r1na"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ex1p"]
-radius = 21.023796
+radius = 18.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fw1a2"]
 animations = [{
@@ -46,6 +46,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wykb4"]
+radius = 40.012497
+
 [node name="FreeSoul" type="Node2D" unique_id=86125065]
 z_index = 2
 script = ExtResource("1_wykb4")
@@ -57,7 +60,7 @@ shape = SubResource("CircleShape2D_1ex1p")
 
 [node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
 sprite_frames = SubResource("SpriteFrames_fw1a2")
-frame_progress = 0.18318476
+frame_progress = 0.031111913
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1784489757]
 scale = Vector2(0.25, 0.25)
@@ -68,6 +71,13 @@ texture = ExtResource("9_4r1na")
 [node name="threshold" type="Timer" parent="." unique_id=548411320]
 one_shot = true
 
+[node name="attractionZone" type="Area2D" parent="." unique_id=1681492459]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attractionZone" unique_id=1190575816]
+shape = SubResource("CircleShape2D_wykb4")
+
 [connection signal="mouse_entered" from="detectionRange" to="." method="_on_detection_range_mouse_entered"]
 [connection signal="mouse_exited" from="detectionRange" to="." method="_on_detection_range_mouse_exited"]
 [connection signal="timeout" from="threshold" to="." method="_on_threshold_timeout"]
+[connection signal="mouse_entered" from="attractionZone" to="." method="_on_attraction_zone_mouse_entered"]
+[connection signal="mouse_exited" from="attractionZone" to="." method="_on_attraction_zone_mouse_exited"]

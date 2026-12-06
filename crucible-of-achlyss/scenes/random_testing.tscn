@@ -5,8 +5,6 @@
 [ext_resource type="Script" uid="uid://cgk26myixn16q" path="res://scripts/HUD.gd" id="2_bdu5j"]
 [ext_resource type="Texture2D" uid="uid://do7j0qyoo31gb" path="res://assets/sprites/HUD/health_bar_empty.png" id="3_7xlel"]
 [ext_resource type="PackedScene" uid="uid://bhn5p7m0qt6sh" path="res://scenes/entities/enemies/genericEnemy.tscn" id="3_mjydc"]
-[ext_resource type="FontFile" uid="uid://4rom6bdm0swa" path="res://assets/fonts/Ubuntu-Bold_1.ttf" id="3_nynkk"]
-[ext_resource type="PackedScene" uid="uid://77miyomoay8s" path="res://scenes/objects/free_soul.tscn" id="4_1v8c3"]
 [ext_resource type="Texture2D" uid="uid://cp4bgn1qljtxl" path="res://assets/sprites/HUD/health_bar_full.png" id="4_o6a1c"]
 [ext_resource type="Texture2D" uid="uid://cse86yqqq14am" path="res://assets/sprites/HUD/health_bar_backing_full.png" id="5_o6a1c"]
 
@@ -34,13 +32,13 @@ offset_bottom = 359.0
 texture_under = ExtResource("3_7xlel")
 texture_progress = ExtResource("4_o6a1c")
 
-[node name="healthLabel" type="Label" parent="HUD" unique_id=1578717674]
+[node name="healthLabel" type="RichTextLabel" parent="HUD" unique_id=817048995]
 offset_left = 19.0
-offset_top = 326.0
+offset_top = 323.0
 offset_right = 182.0
-offset_bottom = 349.0
+offset_bottom = 346.0
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("3_nynkk")
+bbcode_enabled = true
 text = "50"
 
 [node name="Platform" parent="." unique_id=304735604 instance=ExtResource("2_1xtuw")]
@@ -122,9 +120,6 @@ position = Vector2(811, 583)
 
 [node name="GenericEnemy4" parent="." unique_id=1898768901 instance=ExtResource("3_mjydc")]
 position = Vector2(-800, 232)
-
-[node name="FreeSoul" parent="." unique_id=86125065 instance=ExtResource("4_1v8c3")]
-position = Vector2(33, 591)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1693497751]
 color = Color(0.78431374, 0.78431374, 0.78431374, 1)

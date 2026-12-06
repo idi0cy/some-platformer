@@ -5,13 +5,21 @@ extends Node2D
 @onready var player = get_node('/root').get_children()[0].get_children()[0]
 
 var soulValue = 25
+var dying = false
+var chasing = false
+var targetPosition = global_position
+var originalPosition = global_position
 
 func _ready() -> void:
 	sprite.play()
 	bobbing()
 
-func initiate(value):
+func initiate(value, location):
 	soulValue = value
+	targetPosition = location
+	originalPosition = location
+	global_position = location
+	print(originalPosition)
 
 func bobbing():
 	sprite.position += Vector2(randi_range(-1, 1), randi_range(-1, 1))
@@ -27,7 +35,17 @@ func bobbing():
 	bobbing()
 
 func _process(delta: float) -> void:
-	pass
+	if dying:
+		modulate.a -= 0.025
+		if modulate.a <= 0:
+			call_deferred('queue_free')
+	if chasing:
+		var orientation = position.direction_to(get_global_mouse_position())
+		print(orientation)
+		targetPosition = originalPosition + (orientation * 5)
+		global_position = global_position.lerp(targetPosition, 0.1)
+	else:
+		global_position = global_position.lerp(originalPosition, 0.1)
 
 func _on_detection_range_mouse_entered() -> void:
 	countdown.start()
@@ -37,8 +55,16 @@ func _on_detection_range_mouse_exited() -> void:
 	countdown.stop()
 
 func _on_threshold_timeout() -> void:
-	collected()
+	if !dying:
+		collected()
 
 func collected():
 	player.collectSoul(soulValue)
-	modulate.a -= 0.5
+	dying = true
+
+func _on_attraction_zone_mouse_entered() -> void:
+	chasing = true
+
+
+func _on_attraction_zone_mouse_exited() -> void:
+	chasing = false
