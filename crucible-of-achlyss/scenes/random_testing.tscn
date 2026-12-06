@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" uid="uid://4rom6bdm0swa" path="res://assets/fonts/Ubuntu-Bold_1.ttf" id="3_nynkk"]
 [ext_resource type="PackedScene" uid="uid://77miyomoay8s" path="res://scenes/objects/free_soul.tscn" id="4_1v8c3"]
 [ext_resource type="Texture2D" uid="uid://cp4bgn1qljtxl" path="res://assets/sprites/HUD/health_bar_full.png" id="4_o6a1c"]
+[ext_resource type="Texture2D" uid="uid://cse86yqqq14am" path="res://assets/sprites/HUD/health_bar_backing_full.png" id="5_o6a1c"]
 
 [node name="testingEnv" type="Node2D" unique_id=1161666507]
 
@@ -16,6 +17,14 @@ position = Vector2(105, 541)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1696903651]
 script = ExtResource("2_bdu5j")
+
+[node name="healthBarBacking" type="TextureProgressBar" parent="HUD" unique_id=1169284513]
+offset_left = 12.0
+offset_top = 319.0
+offset_right = 268.0
+offset_bottom = 351.0
+texture_under = ExtResource("3_7xlel")
+texture_progress = ExtResource("5_o6a1c")
 
 [node name="healthBar" type="TextureProgressBar" parent="HUD" unique_id=1095362697]
 offset_left = 12.0

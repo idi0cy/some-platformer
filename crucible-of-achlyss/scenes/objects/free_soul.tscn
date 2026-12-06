@@ -57,7 +57,7 @@ shape = SubResource("CircleShape2D_1ex1p")
 
 [node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
 sprite_frames = SubResource("SpriteFrames_fw1a2")
-frame_progress = 0.21989751
+frame_progress = 0.18318476
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1784489757]
 scale = Vector2(0.25, 0.25)

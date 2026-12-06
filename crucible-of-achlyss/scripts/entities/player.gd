@@ -72,6 +72,8 @@ func _ready() -> void:
 	
 	slideParticles.emitting = false
 	clingingParticles.emitting = false
+	
+	healthOverflow()
 
 func _process(delta: float) -> void:
 	if !(is_on_floor()):
@@ -422,5 +424,14 @@ func die():
 	deathParticles.scale = Vector2(1,1)
 	deathParticles.emitting = true
 
-func collectSoul():
-	print('this is being received')
+func healthOverflow():
+	if health > 100 + 5:
+		health -= 5
+	elif health > 100:
+		health = 100
+	
+	await get_tree().create_timer(1).timeout
+	healthOverflow()
+
+func collectSoul(soulValue):
+	health += soulValue

@@ -4,9 +4,14 @@ extends Node2D
 @onready var countdown = get_node('threshold')
 @onready var player = get_node('/root').get_children()[0].get_children()[0]
 
+var soulValue = 25
+
 func _ready() -> void:
 	sprite.play()
 	bobbing()
+
+func initiate(value):
+	soulValue = value
 
 func bobbing():
 	sprite.position += Vector2(randi_range(-1, 1), randi_range(-1, 1))
@@ -35,4 +40,5 @@ func _on_threshold_timeout() -> void:
 	collected()
 
 func collected():
-	player.collectSoul()
+	player.collectSoul(soulValue)
+	modulate.a -= 0.5
