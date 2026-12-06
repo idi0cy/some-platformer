@@ -308,7 +308,6 @@ func handleDashes():
 			
 			velocity = dashDirection * dashSpeed
 			dashing = true
-			#$playerSprite.modulate = Color(0.0, 1.0, 1.0, 1.0)
 			
 			playerGravity = Vector2(0,0)
 			await get_tree().create_timer(0.15).timeout
@@ -317,7 +316,6 @@ func handleDashes():
 			dashMomentum = dashDirection * 200
 			
 			velocity = Vector2(0,0)
-			#$playerSprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			
 			if dashDirection != Vector2(0, 1):
 				slideDashDirection = floor(dashDirection[0])

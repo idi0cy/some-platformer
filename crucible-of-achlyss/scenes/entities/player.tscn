@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://4pwik15ythmo" path="res://assets/sprites/playerSprites/outerWheel/outerWheel5.png" id="6_ogpgs"]
 [ext_resource type="Texture2D" uid="uid://4kdqcstu3dyv" path="res://assets/sprites/playerSprites/outerWheel/outerWheel6.png" id="7_spk56"]
 [ext_resource type="Texture2D" uid="uid://duo0fwaqhlvd7" path="res://assets/sprites/playerSprites/outerWheel/outerWheel7.png" id="8_1yk18"]
+[ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_c5rqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
@@ -134,6 +135,12 @@ scale_amount_min = 5.0
 scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_c5rqy")
 color_ramp = SubResource("Gradient_dnykm")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1773219013]
+color = Color(1, 1, 0.5019608, 0.5019608)
+energy = 0.5
+texture = ExtResource("9_c5rqy")
+texture_scale = 0.33
 
 [node name="attackCooldown" type="Timer" parent="." unique_id=579910299]
 wait_time = 0.15

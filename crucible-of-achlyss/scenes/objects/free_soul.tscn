@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_4r1na"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ex1p"]
-radius = 9.0
+radius = 21.023796
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fw1a2"]
 animations = [{
@@ -43,7 +43,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 6.0
+"speed": 5.0
 }]
 
 [node name="FreeSoul" type="Node2D" unique_id=86125065]
@@ -57,10 +57,17 @@ shape = SubResource("CircleShape2D_1ex1p")
 
 [node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
 sprite_frames = SubResource("SpriteFrames_fw1a2")
-frame_progress = 0.8066435
+frame_progress = 0.5819265
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1784489757]
 scale = Vector2(0.25, 0.25)
 color = Color(1, 0, 1, 0.23529412)
 range_z_max = 2
 texture = ExtResource("9_4r1na")
+
+[node name="threshold" type="Timer" parent="." unique_id=548411320]
+one_shot = true
+
+[connection signal="mouse_entered" from="detectionRange" to="." method="_on_detection_range_mouse_entered"]
+[connection signal="mouse_exited" from="detectionRange" to="." method="_on_detection_range_mouse_exited"]
+[connection signal="timeout" from="threshold" to="." method="_on_threshold_timeout"]
