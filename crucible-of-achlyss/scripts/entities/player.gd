@@ -22,7 +22,6 @@ const jumpPower_default = 750
 const accel_default = 50
 const speed_default = 250
 
-
 const accel = 50
 const speed = 250
 var jumpPower = 1000
@@ -422,3 +421,6 @@ func die():
 	outerWheelSprite.scale = Vector2(0,0)
 	deathParticles.scale = Vector2(1,1)
 	deathParticles.emitting = true
+
+func collectSoul():
+	print('this is being received')

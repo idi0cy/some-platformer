@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var sprite = get_node('soulFire')
 @onready var countdown = get_node('threshold')
+@onready var player = get_node('/root').get_children()[0].get_children()[0]
 
 func _ready() -> void:
 	sprite.play()
@@ -31,5 +32,7 @@ func _on_detection_range_mouse_exited() -> void:
 	countdown.stop()
 
 func _on_threshold_timeout() -> void:
-	#print('wow')
-	pass
+	collected()
+
+func collected():
+	player.collectSoul()
