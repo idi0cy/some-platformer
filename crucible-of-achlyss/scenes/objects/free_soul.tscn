@@ -49,6 +49,16 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_wykb4"]
 radius = 40.012497
 
+[sub_resource type="Curve" id="Curve_8olbe"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wykb4"]
+colors = PackedColorArray(0.7178783, 0.00039188057, 0.7178732, 1, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_8olbe"]
+colors = PackedColorArray(0.6747746, 0.0003413433, 0.67476994, 1, 1, 0.5803922, 1, 1)
+
 [node name="FreeSoul" type="Node2D" unique_id=86125065]
 z_index = 2
 script = ExtResource("1_wykb4")
@@ -60,7 +70,7 @@ shape = SubResource("CircleShape2D_1ex1p")
 
 [node name="soulFire" type="AnimatedSprite2D" parent="." unique_id=789616645]
 sprite_frames = SubResource("SpriteFrames_fw1a2")
-frame_progress = 0.5538629
+frame_progress = 0.353812
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1784489757]
 scale = Vector2(0.25, 0.25)
@@ -75,6 +85,24 @@ one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attractionZone" unique_id=1190575816]
 shape = SubResource("CircleShape2D_wykb4")
+
+[node name="flameParticles" type="CPUParticles2D" parent="." unique_id=1698661486]
+emitting = false
+amount = 32
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+emission_shape = 6
+emission_ring_inner_radius = 7.0
+emission_ring_radius = 8.0
+gravity = Vector2(0, -50)
+radial_accel_min = 50.0
+radial_accel_max = 50.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_8olbe")
+color_ramp = SubResource("Gradient_wykb4")
+color_initial_ramp = SubResource("Gradient_8olbe")
 
 [connection signal="mouse_entered" from="detectionRange" to="." method="_on_detection_range_mouse_entered"]
 [connection signal="mouse_exited" from="detectionRange" to="." method="_on_detection_range_mouse_exited"]

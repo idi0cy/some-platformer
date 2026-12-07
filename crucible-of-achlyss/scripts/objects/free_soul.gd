@@ -3,6 +3,7 @@ extends Node2D
 @onready var sprite = get_node('soulFire')
 @onready var countdown = get_node('threshold')
 @onready var player = get_node('/root').get_children()[0].get_children()[0]
+@onready var flameParticles = get_node('flameParticles')
 
 var soulValue = 25
 var dying = false
@@ -58,11 +59,11 @@ func _on_threshold_timeout() -> void:
 
 func collected():
 	player.collectSoul(soulValue)
+	flameParticles.emitting = true
 	dying = true
 
 func _on_attraction_zone_mouse_entered() -> void:
 	chasing = true
-
 
 func _on_attraction_zone_mouse_exited() -> void:
 	chasing = false
