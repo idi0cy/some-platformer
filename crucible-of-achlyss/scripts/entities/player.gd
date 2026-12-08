@@ -463,7 +463,6 @@ func collectSoul(soulValue):
 
 func handleParries():
 	if Input.is_action_just_pressed('parry') && parryCooldown.is_stopped():
-		print("oh wow, the player is parrying")
 		parryCooldown.start()
 		blink()
 

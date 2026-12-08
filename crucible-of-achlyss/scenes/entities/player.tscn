@@ -100,13 +100,13 @@ script = ExtResource("1_b0kkn")
 [node name="hurtbox" type="Area2D" parent="." unique_id=809847635]
 visible = false
 
-[node name="hurtboxShape" type="CollisionShape2D" parent="hurtbox" unique_id=1824933662]
+[node name="hurtbox" type="CollisionShape2D" parent="hurtbox" unique_id=1824933662]
 shape = SubResource("RectangleShape2D_merdl")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1095984882]
 visible = false
 
-[node name="hitboxShape" type="CollisionShape2D" parent="hitbox" unique_id=1334105094]
+[node name="hurtbox" type="CollisionShape2D" parent="hitbox" unique_id=1334105094]
 shape = SubResource("RectangleShape2D_b0kkn")
 
 [node name="collisionShape" type="CollisionShape2D" parent="." unique_id=1189958589]

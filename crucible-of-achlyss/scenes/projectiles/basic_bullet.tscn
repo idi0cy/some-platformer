@@ -17,15 +17,15 @@ position = Vector2(8.34465e-07, 0)
 scale = Vector2(0.12500001, 0.12499999)
 texture = ExtResource("2_rr2bg")
 
-[node name="bulletHitbox" type="Area2D" parent="." unique_id=273529711]
+[node name="hitbox" type="Area2D" parent="." unique_id=273529711]
 collision_layer = 3
 collision_mask = 3
 
-[node name="hitbox" type="CollisionShape2D" parent="bulletHitbox" unique_id=780828221]
+[node name="hitbox" type="CollisionShape2D" parent="hitbox" unique_id=780828221]
 shape = SubResource("RectangleShape2D_dnykm")
 
 [node name="lifetime" type="Timer" parent="." unique_id=2048666499]
 wait_time = 2.0
 one_shot = true
 
-[connection signal="body_entered" from="bulletHitbox" to="." method="_on_bullet_hitbox_body_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_bullet_hitbox_body_entered"]
