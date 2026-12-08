@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://duo0fwaqhlvd7" path="res://assets/sprites/playerSprites/outerWheel/outerWheel7.png" id="8_1yk18"]
 [ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_c5rqy"]
 [ext_resource type="Texture2D" uid="uid://drigo8hcng61" path="res://assets/sprites/playerSprites/eyeSprites/iris.png" id="10_73kkf"]
+[ext_resource type="Texture2D" uid="uid://b142swju6f1ln" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink1.png" id="10_ogpgs"]
+[ext_resource type="Texture2D" uid="uid://wjcrb03v653x" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink2.png" id="11_spk56"]
+[ext_resource type="Texture2D" uid="uid://b1h3mfh73dt2i" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink3.png" id="12_1yk18"]
+[ext_resource type="Texture2D" uid="uid://dn6xp851fjwjj" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink4.png" id="13_b4o2o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
@@ -18,7 +22,7 @@
 size = Vector2(32, 32)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mt1bl"]
-radius = 17.0
+radius = 16.0
 
 [sub_resource type="Curve" id="Curve_08t41"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34821433), 0.0, 0.0, 0, 0]
@@ -62,10 +66,22 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_1ie0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ogpgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_spk56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1yk18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_b4o2o")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"default",
-"speed": 5.0
+"speed": 30.0
 }]
 
 [sub_resource type="Curve" id="Curve_c5rqy"]
@@ -130,6 +146,8 @@ sprite_frames = SubResource("SpriteFrames_b6tgf")
 
 [node name="eyeSprite" type="AnimatedSprite2D" parent="." unique_id=1596165455]
 sprite_frames = SubResource("SpriteFrames_c5rqy")
+frame = 1
+frame_progress = 0.3836849
 
 [node name="irisSprite" type="Sprite2D" parent="." unique_id=1552495923]
 texture = ExtResource("10_73kkf")

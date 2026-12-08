@@ -131,17 +131,16 @@ func _process(delta: float) -> void:
 
 #region | Sprite Logic
 
-var eyeIdle = true
+var blinking = false
 
 func handleSprites():
 	outerWheelSprite.speed_scale = (velocity.x / 100.0) * -1 + (velocity.y / 100.0) * -1
 	
-	if eyeIdle:
-		eyeSprite.stop()
-	elif eyeSprite.frame == 0:
-		eyeIdle = true
-	
 	irisMovement()
+	if blinking:
+		irisSprite.scale = irisSprite.scale.lerp(Vector2(1,0), 0.2)
+	else:
+		irisSprite.scale = irisSprite.scale.lerp(Vector2(1,1), 0.2)
 
 func irisMovement():
 	if global_position.distance_to(get_global_mouse_position()) > 10:
@@ -150,10 +149,15 @@ func irisMovement():
 	else:
 		irisSprite.position = irisSprite.position.lerp(Vector2(0,0), 0.1)
 
+func blink():
+	eyeSprite.play()
+	blinking = true
+	await get_tree().create_timer((1/30.0) * 10).timeout
+	eyeSprite.stop()
+	blinking = false
+
 #endregion
 
-
-##I'll have to rework this system like every five seconds bruh
 func handleMomentum():
 	
 	if !dashing && !sliding:
@@ -195,8 +199,6 @@ func handleMomentum():
 	
 	velocity.x -= airFriction
 
-
-
 func handleJumps():
 	if is_on_floor():
 		coyoteTimer.start()
@@ -221,7 +223,7 @@ func handleJumps():
 				jumping = false
 				playerGravity += Vector2(0, jumpMomentum)
 				jumpMomentum = 0
-				
+	
 		if Input.is_action_just_released('space'):
 			accelJumping = false
 			deaccelJumping = true
@@ -240,8 +242,6 @@ func handleJumps():
 		if is_on_ceiling():
 			slideStopHopMomentum = 0
 
-
-
 func jump():
 	accelJumping = true
 	jumpMomentum += jumpPower
@@ -251,8 +251,6 @@ func shortJump():
 	slideStopHopMomentum += slideStopHopPower
 	sliding = false
 	slideParticles.emitting = false
-
-
 
 func handleSlides():
 	if Input.is_action_pressed("s") && !sliding && is_on_floor() && abs(velocity.x) > (speed) && !dashing:
@@ -322,8 +320,6 @@ func handleSlides():
 		sliding = false
 		slideParticles.emitting = false
 
-
-
 func handleDashes():
 	if (!dashing) && (Input.is_action_just_pressed('dash')) && (availableDashes > 0) && !sliding:
 		var dashDirection = Input.get_vector("a", "d", "w", "s")
@@ -363,8 +359,6 @@ func handleDashes():
 			dashMomentum[1] += 4
 	if is_on_floor():
 		dashMomentum = Vector2(0,0)
-
-
 
 func handleWallMechanics():
 	if is_on_wall() && !is_on_floor() && !dashing && !sliding:
@@ -471,6 +465,7 @@ func handleParries():
 	if Input.is_action_just_pressed('parry') && parryCooldown.is_stopped():
 		print("oh wow, the player is parrying")
 		parryCooldown.start()
+		blink()
 
 func successfulParry():
 	pass
