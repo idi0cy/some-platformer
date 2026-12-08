@@ -3,15 +3,20 @@ extends CharacterBody2D
 #region | Setting up initial variables
 
 @onready var outerWheelSprite = get_node('outerWheelSprite')
+@onready var eyeSprite = get_node('eyeSprite')
+@onready var irisSprite = get_node('irisSprite')
+
 @onready var HUD = get_node('../HUD')
 
 @onready var hitbox = get_node('hitbox')
 @onready var hurtbox = get_node('hurtbox')
+@onready var physicalCollision = get_node('collisionShape')
 
 @onready var coyoteTimer = get_node('coyoteFrames')
 @onready var inputBuffer = get_node('inputBuffer')
 @onready var slideDashBuffer = get_node('dashToSlideBuffer')
 @onready var attackCooldown = get_node('attackCooldown')
+@onready var parryCooldown = get_node('parryCooldown')
 
 @onready var slideParticles = get_node('slideParticles')
 @onready var clingingParticles = get_node('clingingParticles')
@@ -116,6 +121,7 @@ func _process(delta: float) -> void:
 		velocity = Vector2(0,0)
 	
 	handleSprites()
+	handleParries()
 	
 	move_and_slide()
 	
@@ -125,8 +131,24 @@ func _process(delta: float) -> void:
 
 #region | Sprite Logic
 
+var eyeIdle = true
+
 func handleSprites():
 	outerWheelSprite.speed_scale = (velocity.x / 100.0) * -1 + (velocity.y / 100.0) * -1
+	
+	if eyeIdle:
+		eyeSprite.stop()
+	elif eyeSprite.frame == 0:
+		eyeIdle = true
+	
+	irisMovement()
+
+func irisMovement():
+	if global_position.distance_to(get_global_mouse_position()) > 10:
+		var irisTarget = 3 * global_position.direction_to(get_global_mouse_position())
+		irisSprite.position = irisSprite.position.lerp(irisTarget, 0.1)
+	else:
+		irisSprite.position = irisSprite.position.lerp(Vector2(0,0), 0.1)
 
 #endregion
 
@@ -252,9 +274,11 @@ func handleSlides():
 		slideParticles.emitting = false
 	
 	if sliding:
-		scale = scale.lerp(Vector2(1, 0.75), 0.1)
+		outerWheelSprite.scale = outerWheelSprite.scale.lerp(Vector2(1, 0.75), 0.1)
+		physicalCollision.scale = physicalCollision.scale.lerp(Vector2(1, 0.75), 0.1)
 	else:
-		scale = scale.lerp(Vector2(1, 1), 0.1)
+		outerWheelSprite.scale = outerWheelSprite.scale.lerp(Vector2(1, 1), 0.1)
+		physicalCollision.scale = physicalCollision.scale.lerp(Vector2(1, 1,), 0.1)
 	
 	var directionX = Input.get_axis('a', 'd')
 	
@@ -440,3 +464,15 @@ func healthOverflow():
 func collectSoul(soulValue):
 	health += soulValue
 	HUD.healthbarSoulFlash()
+
+#region | Parrying mechanics
+
+func handleParries():
+	if Input.is_action_just_pressed('parry') && parryCooldown.is_stopped():
+		print("oh wow, the player is parrying")
+		parryCooldown.start()
+
+func successfulParry():
+	pass
+
+#endregion

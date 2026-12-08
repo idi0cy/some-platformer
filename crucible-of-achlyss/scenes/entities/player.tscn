@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cv8qxjq2xxfjy"]
 
 [ext_resource type="Script" uid="uid://clqwrhmobkm1v" path="res://scripts/entities/player.gd" id="1_b0kkn"]
+[ext_resource type="Texture2D" uid="uid://dxk5yerqsb8uk" path="res://assets/sprites/playerSprites/eyeSprites/eyeOpen.png" id="2_1ie0h"]
 [ext_resource type="Texture2D" uid="uid://dvcq2dfb5y4lv" path="res://assets/sprites/playerSprites/outerWheel/outerWheel1.png" id="2_73kkf"]
 [ext_resource type="Texture2D" uid="uid://bqocjqiyj6444" path="res://assets/sprites/playerSprites/outerWheel/outerWheel2.png" id="3_n5sgd"]
 [ext_resource type="Texture2D" uid="uid://by8mjbflkwio3" path="res://assets/sprites/playerSprites/outerWheel/outerWheel3.png" id="4_5ki56"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://4kdqcstu3dyv" path="res://assets/sprites/playerSprites/outerWheel/outerWheel6.png" id="7_spk56"]
 [ext_resource type="Texture2D" uid="uid://duo0fwaqhlvd7" path="res://assets/sprites/playerSprites/outerWheel/outerWheel7.png" id="8_1yk18"]
 [ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_c5rqy"]
+[ext_resource type="Texture2D" uid="uid://drigo8hcng61" path="res://assets/sprites/playerSprites/eyeSprites/iris.png" id="10_73kkf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
@@ -26,7 +28,7 @@ point_count = 2
 _data = [Vector2(0.43349755, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ucweq"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6tgf"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -52,7 +54,18 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c5rqy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1ie0h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
 }]
 
 [sub_resource type="Curve" id="Curve_c5rqy"]
@@ -113,10 +126,13 @@ scale_amount_curve = SubResource("Curve_42nxq")
 color = Color(1, 0.78431374, 0, 1)
 
 [node name="outerWheelSprite" type="AnimatedSprite2D" parent="." unique_id=1165288038]
-sprite_frames = SubResource("SpriteFrames_ucweq")
-frame_progress = 0.09042016
+sprite_frames = SubResource("SpriteFrames_b6tgf")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812181744]
+[node name="eyeSprite" type="AnimatedSprite2D" parent="." unique_id=1596165455]
+sprite_frames = SubResource("SpriteFrames_c5rqy")
+
+[node name="irisSprite" type="Sprite2D" parent="." unique_id=1552495923]
+texture = ExtResource("10_73kkf")
 
 [node name="deathParticles" type="CPUParticles2D" parent="." unique_id=56563456]
 z_index = 256
@@ -156,4 +172,8 @@ one_shot = true
 
 [node name="inputBuffer" type="Timer" parent="." unique_id=1691522915]
 wait_time = 0.1
+one_shot = true
+
+[node name="parryCooldown" type="Timer" parent="." unique_id=1153606671]
+wait_time = 0.5
 one_shot = true

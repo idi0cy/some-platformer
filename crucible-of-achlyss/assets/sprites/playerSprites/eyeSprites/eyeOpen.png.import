@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dosgi6hi8lxke"
-path="res://.godot/imported/playerDefault.png-8decc11d1dae83e3e82c5bc14c45ca6e.ctex"
+uid="uid://dxk5yerqsb8uk"
+path="res://.godot/imported/eyeOpen.png-1c772ae12afff4c9baf8ecd976266b69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/playerSprites/playerDefault.png"
-dest_files=["res://.godot/imported/playerDefault.png-8decc11d1dae83e3e82c5bc14c45ca6e.ctex"]
+source_file="res://assets/sprites/playerSprites/eyeSprites/eyeOpen.png"
+dest_files=["res://.godot/imported/eyeOpen.png-1c772ae12afff4c9baf8ecd976266b69.ctex"]
 
 [params]
 

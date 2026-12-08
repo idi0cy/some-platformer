@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dascdvagik00h"
-path="res://.godot/imported/playerAttempt3.png-c3fbaeca17cf38f1d180fe6db3074ba1.ctex"
+uid="uid://drigo8hcng61"
+path="res://.godot/imported/iris.png-779e6353981a16360162cb96f2900e82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/playerSprites/outerWheel/playerAttempt3.png"
-dest_files=["res://.godot/imported/playerAttempt3.png-c3fbaeca17cf38f1d180fe6db3074ba1.ctex"]
+source_file="res://assets/sprites/playerSprites/eyeSprites/iris.png"
+dest_files=["res://.godot/imported/iris.png-779e6353981a16360162cb96f2900e82.ctex"]
 
 [params]
 
