@@ -26,9 +26,10 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		self.call_deferred('queue_free')
 
 func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	if area != $hitbox:
+	print(area.get_class())
+	if area != $hitbox && area.get_class() != 'CharacterBody2D':
 		
-		if area.name == 'hitbox':
+		if area.name == 'hurtbox':
 			print('oh my god!')
 			area.get_parent().damage(10)
 		
