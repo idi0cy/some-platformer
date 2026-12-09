@@ -95,7 +95,8 @@ colors = PackedColorArray(1, 1, 0, 1, 1, 1, 1, 1)
 [node name="Player" type="CharacterBody2D" unique_id=1801331678]
 script = ExtResource("1_b0kkn")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=287432543]
+[node name="Camera" type="Camera2D" parent="." unique_id=287432543]
+ignore_rotation = false
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=809847635]
 
@@ -158,8 +159,8 @@ lifetime = 1.5
 one_shot = true
 explosiveness = 1.0
 emission_shape = 6
-emission_ring_inner_radius = 24.0
-emission_ring_radius = 24.0
+emission_ring_inner_radius = 4.0
+emission_ring_radius = 4.0
 gravity = Vector2(0, 0)
 radial_accel_min = 50.0
 radial_accel_max = 50.0
@@ -192,6 +193,10 @@ one_shot = true
 
 [node name="parryCooldown" type="Timer" parent="." unique_id=1153606671]
 wait_time = 0.5
+one_shot = true
+
+[node name="invincibilityFrames" type="Timer" parent="." unique_id=1981847218]
+wait_time = 0.15
 one_shot = true
 
 [connection signal="area_shape_entered" from="hitbox" to="." method="_on_hitbox_area_shape_entered"]

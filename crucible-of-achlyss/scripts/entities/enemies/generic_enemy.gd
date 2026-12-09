@@ -88,7 +88,7 @@ func manageAttacks():
 			get_node('/root').get_children()[0].add_child(bullet)
 			bullet.initiate(angle, global_position, self)
 			
-			await get_tree().create_timer(0.25).timeout
+			await get_tree().create_timer(0.25, false).timeout
 		coolChargeup()
 
 func coolChargeup():

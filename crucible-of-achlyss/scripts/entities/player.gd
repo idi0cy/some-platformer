@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 #region | Setting up initial variables
 
+@onready var camera = get_node('Camera')
+
 @onready var outerWheelSprite = get_node('outerWheelSprite')
 @onready var eyeSprite = get_node('eyeSprite')
 @onready var irisSprite = get_node('irisSprite')
@@ -17,6 +19,7 @@ extends CharacterBody2D
 @onready var slideDashBuffer = get_node('dashToSlideBuffer')
 @onready var attackCooldown = get_node('attackCooldown')
 @onready var parryCooldown = get_node('parryCooldown')
+@onready var iFrames = get_node('invincibilityFrames')
 
 @onready var slideParticles = get_node('slideParticles')
 @onready var clingingParticles = get_node('clingingParticles')
@@ -66,6 +69,8 @@ var availableDashes = 1
 var clinging = false
 var clingSpeedWeight = 0
 var clingEntrySpeed = 0
+
+var invincibility = false
 
 #endregion
 
@@ -434,7 +439,8 @@ func handleAttackInput():
 #endregion
 
 func damage(amount):
-	health -= amount
+	if iFrames.is_stopped():
+		health -= amount
 
 func manageDeath():
 	if health <= 0 && !dead:
@@ -479,15 +485,27 @@ func handleParries():
 	
 	if blinking:
 		if registry != []:
-			blinking = false
-			get_tree().paused  = true
-			get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
-			await get_tree().create_timer(0.25).timeout
-			get_tree().paused = false
-			get_node('../canvasModulate').color = Color(1.0, 1.0, 1.0, 1.0)
+			successfulParry()
+			
 
 
 func successfulParry():
-	pass
+	blinking = false
+	get_tree().paused  = true
+	get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
+	cameraShake(5, 10)
+	await get_tree().create_timer(0.25).timeout
+	get_tree().paused = false
+	get_node('../canvasModulate').color = Color(0.784, 0.784, 0.784, 1.0)
+	parryCooldown.stop()
+	iFrames.start()
 
 #endregion
+
+func cameraShake(intensity, duration):
+	for i in duration:
+		camera.position = Vector2(randi_range(-intensity, intensity), randi_range(-intensity, intensity))
+		camera.rotation_degrees = randi_range(-intensity, intensity)
+		await get_tree().create_timer(0.025).timeout
+	camera.position = Vector2(0,0)
+	camera.rotation_degrees = 0
