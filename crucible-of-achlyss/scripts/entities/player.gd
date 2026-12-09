@@ -3,6 +3,7 @@ extends CharacterBody2D
 #region | Setting up initial variables
 
 @onready var camera = get_node('Camera')
+@onready var canvasModulate = get_node('../canvasModulate') #Yet another formatting thing that I have to worry about
 
 @onready var outerWheelSprite = get_node('outerWheelSprite')
 @onready var eyeSprite = get_node('eyeSprite')
@@ -477,6 +478,8 @@ func _on_hitbox_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index:
 func handleParries():
 	if blinking:
 		hitbox.scale = Vector2(1.5, 1.5)
+	else:
+		hitbox.scale = Vector2(1,1)
 	
 	if Input.is_action_just_pressed('parry') && parryCooldown.is_stopped():
 		parryCooldown.start()
@@ -491,19 +494,19 @@ func handleParries():
 func successfulParry(targets):
 	blinking = false
 	get_tree().paused  = true
-	get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
+	canvasModulate.color = Color(1.0, 1.0, 0.502, 1.0)
 	cameraShake(10, 10, false)
 	
 	for target in targets:
 		if target.get_parent().has_method('getParried'):
-			print("woah!")
+			target.get_parent().getParried(self)
 	
 	parry_sfx.play()
 	eyeSprite.stop()
 	irisSprite.scale = Vector2(1, 0)
 	await get_tree().create_timer(0.25).timeout
 	get_tree().paused = false
-	get_node('../canvasModulate').color = Color(0.784, 0.784, 0.784, 1.0)
+	canvasModulate.color = Color(0.784, 0.784, 0.784, 1.0)
 	parryCooldown.stop()
 	health += 25
 	iFrames.start()
