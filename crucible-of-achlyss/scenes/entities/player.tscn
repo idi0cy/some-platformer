@@ -81,7 +81,7 @@ animations = [{
 }],
 "loop": 2,
 "name": &"default",
-"speed": 30.0
+"speed": 60.0
 }]
 
 [sub_resource type="Curve" id="Curve_c5rqy"]
@@ -98,15 +98,13 @@ script = ExtResource("1_b0kkn")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=287432543]
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=809847635]
-visible = false
 
 [node name="hurtbox" type="CollisionShape2D" parent="hurtbox" unique_id=1824933662]
 shape = SubResource("RectangleShape2D_merdl")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1095984882]
-visible = false
 
-[node name="hurtbox" type="CollisionShape2D" parent="hitbox" unique_id=1334105094]
+[node name="hitbox" type="CollisionShape2D" parent="hitbox" unique_id=1334105094]
 shape = SubResource("RectangleShape2D_b0kkn")
 
 [node name="collisionShape" type="CollisionShape2D" parent="." unique_id=1189958589]
@@ -195,3 +193,6 @@ one_shot = true
 [node name="parryCooldown" type="Timer" parent="." unique_id=1153606671]
 wait_time = 0.5
 one_shot = true
+
+[connection signal="area_shape_entered" from="hitbox" to="." method="_on_hitbox_area_shape_entered"]
+[connection signal="area_shape_exited" from="hitbox" to="." method="_on_hitbox_area_shape_exited"]

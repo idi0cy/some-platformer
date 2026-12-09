@@ -152,7 +152,7 @@ func irisMovement():
 func blink():
 	eyeSprite.play()
 	blinking = true
-	await get_tree().create_timer((1/30.0) * 10).timeout
+	await get_tree().create_timer((1/60.0) * 10).timeout
 	eyeSprite.stop()
 	blinking = false
 
@@ -461,10 +461,31 @@ func collectSoul(soulValue):
 
 #region | Parrying mechanics
 
+var registry = []
+
+func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	if area != hurtbox:
+		registry.append(area)
+func _on_hitbox_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	registry.erase(area)
+
 func handleParries():
+	if blinking:
+		hitbox.scale = Vector2(1.5, 1.5)
+	
 	if Input.is_action_just_pressed('parry') && parryCooldown.is_stopped():
 		parryCooldown.start()
 		blink()
+	
+	if blinking:
+		if registry != []:
+			blinking = false
+			get_tree().paused  = true
+			get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
+			await get_tree().create_timer(0.25).timeout
+			get_tree().paused = false
+			get_node('../canvasModulate').color = Color(1.0, 1.0, 1.0, 1.0)
+
 
 func successfulParry():
 	pass

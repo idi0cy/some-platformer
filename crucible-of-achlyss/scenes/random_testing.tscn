@@ -41,6 +41,9 @@ theme_override_constants/outline_size = 4
 bbcode_enabled = true
 text = "50"
 
+[node name="canvasModulate" type="CanvasModulate" parent="." unique_id=1693497751]
+color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+
 [node name="Platform" parent="." unique_id=304735604 instance=ExtResource("2_1xtuw")]
 position = Vector2(580, 671.00006)
 scale = Vector2(400, 6.893)
@@ -120,6 +123,3 @@ position = Vector2(811, 583)
 
 [node name="GenericEnemy4" parent="." unique_id=1898768901 instance=ExtResource("3_mjydc")]
 position = Vector2(-800, 232)
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1693497751]
-color = Color(0.78431374, 0.78431374, 0.78431374, 1)
