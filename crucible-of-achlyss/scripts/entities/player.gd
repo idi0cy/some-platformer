@@ -493,19 +493,23 @@ func successfulParry():
 	blinking = false
 	get_tree().paused  = true
 	get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
-	cameraShake(5, 10)
+	cameraShake(5, 10, false)
+	eyeSprite.stop()
+	irisSprite.scale = Vector2(1, 0)
 	await get_tree().create_timer(0.25).timeout
 	get_tree().paused = false
 	get_node('../canvasModulate').color = Color(0.784, 0.784, 0.784, 1.0)
 	parryCooldown.stop()
+	health += 25
 	iFrames.start()
 
 #endregion
 
-func cameraShake(intensity, duration):
+func cameraShake(intensity, duration, rotationIncluded):
 	for i in duration:
 		camera.position = Vector2(randi_range(-intensity, intensity), randi_range(-intensity, intensity))
-		camera.rotation_degrees = randi_range(-intensity, intensity)
+		if rotationIncluded:
+			camera.rotation_degrees = randi_range(-intensity, intensity)
 		await get_tree().create_timer(0.025).timeout
 	camera.position = Vector2(0,0)
 	camera.rotation_degrees = 0
