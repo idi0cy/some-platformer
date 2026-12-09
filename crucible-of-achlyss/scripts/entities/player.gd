@@ -497,6 +497,9 @@ func successfulParry(targets):
 	canvasModulate.color = Color(1.0, 1.0, 0.502, 1.0)
 	cameraShake(10, 10, false)
 	
+	if availableDashes < 2:
+		availableDashes += 1
+	
 	for target in targets:
 		if target.get_parent().has_method('getParried'):
 			target.get_parent().getParried(self)
