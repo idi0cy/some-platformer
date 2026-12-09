@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var speed = 500
 var avoid
+var parried := false
 
 func initiate(orientation, location, enemyOrigin):
 	$lifetime.start()
@@ -18,6 +19,9 @@ func _process(delta: float) -> void:
 	if $lifetime.is_stopped():
 		self.call_deferred('queue_free')
 
+func getParried():
+	avoid = get_node('/root').get_child(0).get_child(0)
+	print(avoid)
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body != avoid && body != self && body.get_class() != 'CharacterBody2D':

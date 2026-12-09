@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var speed = 600
 var avoid = self
+var parried := false
 
 func initiate(orientation, location, player):
 	$lifetime.start()

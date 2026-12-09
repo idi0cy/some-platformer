@@ -40,7 +40,6 @@ const slideStopHopPower = 500
 const dashSpeed = 1250 + speed
 
 var health = 100
-## use this to implement hard damage eventually
 var healthRoof = 100
 var dead = false
 
@@ -88,7 +87,7 @@ func _ready() -> void:
 	slideParticles.emitting = false
 	clingingParticles.emitting = false
 	
-	healthOverflow()
+	#healthOverflow()
 
 func _process(delta: float) -> void:
 	if !(is_on_floor()):
@@ -118,6 +117,8 @@ func _process(delta: float) -> void:
 		health = 0
 	elif health > healthRoof:
 		health = healthRoof
+	if healthRoof >100:
+		healthRoof = 100
 	
 	if !dead:
 		handleAttackInput()
@@ -447,6 +448,7 @@ func handleAttackInput():
 func damage(amount):
 	if iFrames.is_stopped():
 		health -= amount
+		healthRoof -= amount * 0.2
 
 func manageDeath():
 	if health <= 0 && !dead:
@@ -458,17 +460,8 @@ func die():
 	deathParticles.scale = Vector2(1,1)
 	deathParticles.emitting = true
 
-func healthOverflow():
-	if health > 100 + 5:
-		health -= 5
-	elif health > 100:
-		health = 100
-	
-	await get_tree().create_timer(2).timeout
-	healthOverflow()
-
 func collectSoul(soulValue):
-	health += soulValue
+	healthRoof += soulValue
 	HUD.healthbarSoulFlash()
 
 #region | Parrying mechanics
@@ -500,6 +493,11 @@ func successfulParry(targets):
 	get_tree().paused  = true
 	get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
 	cameraShake(10, 10, false)
+	
+	for target in targets:
+		if target.get_parent().has_method('getParried'):
+			print("woah!")
+	
 	parry_sfx.play()
 	eyeSprite.stop()
 	irisSprite.scale = Vector2(1, 0)
