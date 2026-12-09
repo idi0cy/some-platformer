@@ -27,6 +27,8 @@ extends CharacterBody2D
 
 @onready var basicBullet = load('res://scenes/projectiles/basic_bullet.tscn')
 
+@onready var parry_sfx = get_node('sfx/parry')
+
 const jumpPower_default = 750
 const accel_default = 50
 const speed_default = 250
@@ -38,6 +40,8 @@ const slideStopHopPower = 500
 const dashSpeed = 1250 + speed
 
 var health = 100
+## use this to implement hard damage eventually
+var healthRoof = 100
 var dead = false
 
 var momentum = Vector2(0,0)
@@ -112,6 +116,8 @@ func _process(delta: float) -> void:
 	
 	if health < 0:
 		health = 0
+	elif health > healthRoof:
+		health = healthRoof
 	
 	if !dead:
 		handleAttackInput()
@@ -485,15 +491,16 @@ func handleParries():
 	
 	if blinking:
 		if registry != []:
-			successfulParry()
+			successfulParry(registry)
 			
 
 
-func successfulParry():
+func successfulParry(targets):
 	blinking = false
 	get_tree().paused  = true
 	get_node('../canvasModulate').color = Color(1.0, 1.0, 0.502, 1.0)
-	cameraShake(5, 10, false)
+	cameraShake(10, 10, false)
+	parry_sfx.play()
 	eyeSprite.stop()
 	irisSprite.scale = Vector2(1, 0)
 	await get_tree().create_timer(0.25).timeout
@@ -502,8 +509,8 @@ func successfulParry():
 	parryCooldown.stop()
 	health += 25
 	iFrames.start()
-
 #endregion
+
 
 func cameraShake(intensity, duration, rotationIncluded):
 	for i in duration:

@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://wjcrb03v653x" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink2.png" id="11_spk56"]
 [ext_resource type="Texture2D" uid="uid://b1h3mfh73dt2i" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink3.png" id="12_1yk18"]
 [ext_resource type="Texture2D" uid="uid://dn6xp851fjwjj" path="res://assets/sprites/playerSprites/eyeSprites/eyeBlink4.png" id="13_b4o2o"]
+[ext_resource type="AudioStream" uid="uid://cnntic3lll7wl" path="res://assets/sounds/player/parry.wav" id="16_spk56"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_merdl"]
 
@@ -198,6 +199,11 @@ one_shot = true
 [node name="invincibilityFrames" type="Timer" parent="." unique_id=1981847218]
 wait_time = 0.15
 one_shot = true
+
+[node name="sfx" type="Node" parent="." unique_id=430772822]
+
+[node name="parry" type="AudioStreamPlayer" parent="sfx" unique_id=1900224310]
+stream = ExtResource("16_spk56")
 
 [connection signal="area_shape_entered" from="hitbox" to="." method="_on_hitbox_area_shape_entered"]
 [connection signal="area_shape_exited" from="hitbox" to="." method="_on_hitbox_area_shape_exited"]
