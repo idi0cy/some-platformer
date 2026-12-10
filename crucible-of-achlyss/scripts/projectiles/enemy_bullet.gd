@@ -35,6 +35,8 @@ func getParried(player):
 	direction = global_position.direction_to(get_global_mouse_position())
 	#rotation = direction
 	modulate = Color(1.0, 1.0, 0.0, 1.0)
+	await get_tree().create_timer(0.25).timeout
+	$parriedParticles.emitting = true
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body != avoid && body != self && body.get_class() != 'CharacterBody2D':
