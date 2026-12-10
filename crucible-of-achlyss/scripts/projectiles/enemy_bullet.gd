@@ -33,7 +33,6 @@ func getParried(player):
 	$lifetime.start()
 	avoid = player
 	direction = global_position.direction_to(get_global_mouse_position())
-	#rotation = direction
 	modulate = Color(1.0, 1.0, 0.0, 1.0)
 	await get_tree().create_timer(0.25).timeout
 	$parriedParticles.emitting = true
