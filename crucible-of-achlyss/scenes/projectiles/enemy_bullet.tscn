@@ -28,10 +28,6 @@ color = Color(1, 0, 1, 1)
 [node name="hitbox" type="CollisionShape2D" parent="hitbox" unique_id=780828221]
 shape = SubResource("RectangleShape2D_dnykm")
 
-[node name="lifetime" type="Timer" parent="." unique_id=2048666499]
-wait_time = 3.0
-one_shot = true
-
 [node name="parriedParticles" type="CPUParticles2D" parent="." unique_id=1001258302]
 emitting = false
 amount = 16
@@ -49,6 +45,10 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 scale_amount_curve = SubResource("Curve_np37p")
 color_ramp = SubResource("Gradient_p5a2v")
+
+[node name="lifetime" type="Timer" parent="." unique_id=2048666499]
+wait_time = 3.0
+one_shot = true
 
 [connection signal="area_shape_entered" from="hitbox" to="." method="_on_hitbox_area_shape_entered"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
