@@ -13,6 +13,9 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.99, 1)
 colors = PackedColorArray(0.36862746, 0, 0.52156866, 1, 0.91764706, 0, 0.91764706, 1, 1, 1, 1, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8omy"]
+size = Vector2(24, 24)
+
 [node name="GenericEnemy" type="CharacterBody2D" unique_id=950333982]
 collision_layer = 2
 collision_mask = 2
@@ -53,3 +56,8 @@ scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_ry7r0")
 color = Color(1, 0, 1, 1)
 color_ramp = SubResource("Gradient_wcucv")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1010941021]
+
+[node name="hurtbox" type="CollisionShape2D" parent="hurtbox" unique_id=787694745]
+shape = SubResource("RectangleShape2D_i8omy")

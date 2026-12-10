@@ -5,6 +5,7 @@ var avoid
 var parried := false
 var baseSpeed
 var direction
+var damageAmount = 15
 
 func initiate(orientation, location, enemyOrigin):
 	$lifetime.start()
@@ -19,8 +20,8 @@ func _process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	else:
 		velocity = Vector2(0,0)
-		global_position += baseSpeed * 0.03 * direction
-		#global_position += baseSpeed * transform.x * 0.03
+		global_position += baseSpeed * 0.015 * direction
+		rotation_degrees += 15
 	
 	if !parried:
 		move_and_slide()
@@ -30,6 +31,7 @@ func _process(delta: float) -> void:
 
 func getParried(player):
 	parried = true
+	damageAmount *= 1.5
 	$lifetime.start()
 	avoid = player
 	direction = global_position.direction_to(get_global_mouse_position())
@@ -42,8 +44,8 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		self.call_deferred('queue_free')
 
 func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	if area != $hitbox && area.get_class() != 'CharacterBody2D' && area != avoid:
+	if area != $hitbox && area.get_class() != 'CharacterBody2D' && area != avoid && area.get_parent() != self && !avoid.get_children().has(area):
 		
 		if area.name == 'hurtbox':
-			area.get_parent().damage(10)
+			area.get_parent().damage(damageAmount)
 			self.call_deferred('queue_free')
