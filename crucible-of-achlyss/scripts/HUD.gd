@@ -14,25 +14,32 @@ func _process(_delta: float) -> void:
 	manageHealthBar()
 
 func manageHealthBar():
-	if (healthBar.value >= player.health + 1):
-		healthBar.value = player.health
+	var targetHealth = player.health + hardDamageBlock.size.x
+	
+	if (healthBar.value >= targetHealth + 1):
+		healthBar.value = targetHealth
 		healthBarBacking.modulate = Color(1, 1, 1)
-	elif (healthBar.value <= player.health -1):
+	elif (healthBar.value <= targetHealth -1):
 		healthBar.value += 1
 	else:
-		healthBar.value = player.health
+		healthBar.value = targetHealth
 	
-	if (healthBarBacking.value >= player.health + 1):
+	if (healthBarBacking.value >= targetHealth + 1):
 		healthBarBacking.value -= 1
-	elif (healthBarBacking.value <= player.health - 1):
-		healthBarBacking.value = player.health
+	elif (healthBarBacking.value <= targetHealth - 1):
+		healthBarBacking.value = targetHealth
 	else:
-		healthBarBacking.value = player.health
+		healthBarBacking.value = targetHealth
 	
-	if player.health <= 100:
+	if player.health <= player.healthRoof:
 		healthLabel.text = str(int(player.health))
 	else:
-		healthLabel.text = "100" + " + [color=magenta]" + str(int(player.health - 100)) + "[/color]"
+		healthLabel.text = "100" + " + [color=magenta]" + str(int(player.health - player.healthRoof)) + "[/color]"
+	
+	hardDamageBlock.size.x = floor((1 - (player.healthRoof * 0.01)) * 256)
+	
+	print(targetHealth)
+	#print(str(player.healthRoof) + " | " + str(hardDamageBlock.size.x))
 
 func healthbarSoulFlash():
 	healthBarBacking.modulate = Color(1.0, 0.573, 1.0, 1.0)
