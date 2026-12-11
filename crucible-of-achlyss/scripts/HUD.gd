@@ -14,8 +14,11 @@ func _process(_delta: float) -> void:
 	manageHealthBar()
 
 func manageHealthBar():
-	var targetHealth = player.health + hardDamageBlock.size.x
-	
+	## this calculation is so far incredibly wrong
+	#print(player.health)
+	#print(hardDamageBlock.size.x)
+	var targetHealth = (player.health) + (hardDamageBlock.size.x / 2.56)
+	#print(targetHealth)
 	if (healthBar.value >= targetHealth + 1):
 		healthBar.value = targetHealth
 		healthBarBacking.modulate = Color(1, 1, 1)
@@ -38,7 +41,6 @@ func manageHealthBar():
 	
 	hardDamageBlock.size.x = floor((1 - (player.healthRoof * 0.01)) * 256)
 	
-	print(targetHealth)
 	#print(str(player.healthRoof) + " | " + str(hardDamageBlock.size.x))
 
 func healthbarSoulFlash():
