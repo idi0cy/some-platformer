@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var healthBar = get_node('healthBar')
 @onready var healthLabel = get_node('healthLabel')
 @onready var healthBarBacking = get_node('healthBarBacking')
+@onready var hardDamageBlock = get_node('healthBar/hardDamageIndicator')
 
 @onready var player = get_node('../Player')
 
