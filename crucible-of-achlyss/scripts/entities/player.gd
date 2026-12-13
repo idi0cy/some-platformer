@@ -419,11 +419,10 @@ func handleWallMechanics():
 					clingEntrySpeed -= 4
 				else:
 					clingEntrySpeed += 4
+		if clingEntrySpeed < -100:
+			clingEntrySpeed *= 0.95
 	
 	if Input.is_action_just_pressed("space"):
-		#var directionX = get_wall_normal()[0] * -1
-		#clinging = false
-		#wallJump(directionX * -1)
 		clinging = false
 		var wallNearReturn = detectWallNear()
 		
