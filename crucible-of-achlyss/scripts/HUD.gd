@@ -5,7 +5,7 @@ extends CanvasLayer
 @onready var healthBarBacking = get_node('healthBarBacking')
 @onready var hardDamageBlock = get_node('healthBar/hardDamageIndicator')
 
-@onready var player = get_node('../Player')
+@onready var player = get_node("../Player")
 
 func _ready() -> void:
 	show()

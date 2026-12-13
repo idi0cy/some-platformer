@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #region | Initial declarations
 
-
+@onready var mainSprite = get_node('AnimatedSprite2D')
 @onready var raycast = get_node('rangeRay')
 @onready var attackCooldown = get_node('attackCooldown')
 ## Remember to always put the player first. Not like be nice to them, but like just put the node at the front.
@@ -20,6 +20,8 @@ var targetSpotted = false
 
 func _ready() -> void:
 	rhythm()
+	mainSprite.play()
+
 func _process(_delta: float) -> void:
 	if targetPos != Vector2(0,0):
 		global_position = global_position.lerp(targetPos, 0.05)

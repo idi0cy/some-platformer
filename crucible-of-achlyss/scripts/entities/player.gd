@@ -89,8 +89,6 @@ func _ready() -> void:
 	
 	slideParticles.emitting = false
 	clingingParticles.emitting = false
-	
-	#healthOverflow()
 
 func _process(delta: float) -> void:
 	if !(is_on_floor()):
@@ -466,7 +464,6 @@ func die():
 	deathParticles.emitting = true
 	hurtbox.scale = Vector2(0,0)
 	irisSprite.hide()
-	print(irisSprite.scale)
 	eyeShake()
 	
 	await get_tree().create_timer(1.5).timeout

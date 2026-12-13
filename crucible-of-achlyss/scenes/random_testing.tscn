@@ -11,8 +11,7 @@
 [node name="testingEnv" type="Node2D" unique_id=1161666507]
 script = ExtResource("1_m6w41")
 
-[node name="Player" parent="." unique_id=912380446 instance=ExtResource("1_4ckl3")]
-position = Vector2(105, 541)
+[node name="Player" parent="." unique_id=1801331678 instance=ExtResource("1_4ckl3")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1696903651]
 script = ExtResource("2_bdu5j")
