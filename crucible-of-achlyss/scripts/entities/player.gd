@@ -413,7 +413,10 @@ func handleWallMechanics():
 			playerGravity *= 0.95
 		elif directionY == -1:
 			if clingEntrySpeed < (clingSpeedWeight * 1.5):
-				clingEntrySpeed *= 1.02
+				if clingEntrySpeed > 0:
+					clingEntrySpeed *= 1.02
+				else:
+					clingEntrySpeed *=0.96
 		else:
 			if !(clingEntrySpeed > (clingSpeedWeight-5) && clingEntrySpeed < (clingSpeedWeight+5)):
 				if velocity.y > clingSpeedWeight:

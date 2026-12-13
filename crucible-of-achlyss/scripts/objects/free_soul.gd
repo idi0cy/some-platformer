@@ -45,6 +45,12 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(targetPosition, 0.1)
 	else:
 		global_position = global_position.lerp(originalPosition, 0.1)
+	
+	var dist = global_position.distance_to(get_global_mouse_position())
+	if dist <= 40:
+		sprite.speed_scale = 2 + ((40-dist) * 0.1)
+	else:
+		sprite.speed_scale = 1
 
 func _on_detection_range_mouse_entered() -> void:
 	countdown.start()

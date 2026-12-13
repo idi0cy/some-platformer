@@ -33,7 +33,7 @@ func manageHealthBar():
 	if player.healthRoof == 100:
 		healthLabel.text = str(int(player.health)) + "/100"
 	else:
-		healthLabel.text = str(player.health) + "/[color=grey]" + str(player.healthRoof) + "[/color]"
+		healthLabel.text = str(int(player.health)) + "/[color=grey]" + str(int(player.healthRoof)) + "[/color]"
 	
 	hardDamageBlock.size.x = floor((1 - (player.healthRoof * 0.01)) * 256)
 	
