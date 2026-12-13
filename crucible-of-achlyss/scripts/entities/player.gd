@@ -410,6 +410,7 @@ func handleWallMechanics():
 		
 		if directionY == 1:
 			clingEntrySpeed *= 0.96
+			playerGravity *= 0.95
 		elif directionY == -1:
 			if clingEntrySpeed < (clingSpeedWeight * 1.5):
 				clingEntrySpeed *= 1.02
@@ -569,6 +570,7 @@ func successfulParry(targets):
 	health += 25
 	iFrames.start()
 #endregion
+
 
 
 func cameraShake(intensity, duration, rotationIncluded):
