@@ -498,7 +498,8 @@ var registry = []
 
 func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
 	if area != hurtbox && area.name != "hurtbox":
-		registry.append(area)
+		if area.get_parent().has_method('getParried'):
+			registry.append(area)
 func _on_hitbox_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
 	registry.erase(area)
 
