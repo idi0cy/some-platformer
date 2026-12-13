@@ -1,6 +1,30 @@
 [gd_scene format=3 uid="uid://bhn5p7m0qt6sh"]
 
 [ext_resource type="Script" uid="uid://c1vseftwv50cb" path="res://scripts/entities/enemies/generic_enemy.gd" id="1_ry7r0"]
+[ext_resource type="Texture2D" uid="uid://cxc4s2grj5leu" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/fleshCube_frame1.png" id="2_fn14v"]
+[ext_resource type="Texture2D" uid="uid://brflc8dqcqdhb" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/fleshCube_frame2.png" id="3_p4u66"]
+[ext_resource type="Texture2D" uid="uid://dom0rvfweb53x" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/fleshCube_frame3.png" id="4_djwsp"]
+[ext_resource type="Texture2D" uid="uid://mcx7v4t34nei" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/fleshCube_frame4.png" id="5_2v3nx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i8omy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fn14v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p4u66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_djwsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2v3nx")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(24, 24)
@@ -21,15 +45,15 @@ collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_ry7r0")
 
-[node name="collision" type="CollisionShape2D" parent="." unique_id=613751319]
-shape = SubResource("RectangleShape2D_57qmd")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1779835529]
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_i8omy")
+frame = 1
+frame_progress = 0.11203286
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1994956251]
-offset_left = -12.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
-color = Color(0.9286153, 0.2644473, 0, 1)
+[node name="collision" type="CollisionShape2D" parent="." unique_id=613751319]
+visible = false
+shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="rangeRay" type="RayCast2D" parent="." unique_id=837607773]
 target_position = Vector2(-200, 0)

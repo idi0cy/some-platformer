@@ -44,8 +44,9 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		self.call_deferred('queue_free')
 
 func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	if area != $hitbox && area.get_class() != 'CharacterBody2D' && area != avoid && area.get_parent() != self && !avoid.get_children().has(area):
-		
-		if area.name == 'hurtbox':
-			area.get_parent().damage(damageAmount)
-			self.call_deferred('queue_free')
+	## something about not manually instantiating scenes?
+	if area != $hitbox && area.get_class() != 'CharacterBody2D' && area != avoid && area.get_parent() != self && area.name != 'hitbox':
+		if !avoid.get_children().has(area):
+			if area.name == 'hurtbox':
+				area.get_parent().damage(damageAmount)
+				self.call_deferred('queue_free')

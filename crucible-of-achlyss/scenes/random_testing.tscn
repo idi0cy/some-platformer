@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://ct71bnpwsjoi8"]
 
 [ext_resource type="PackedScene" uid="uid://cv8qxjq2xxfjy" path="res://scenes/entities/player.tscn" id="1_4ckl3"]
+[ext_resource type="Script" uid="uid://cdq84kbimuq7i" path="res://scripts/scenes/testing_env.gd" id="1_m6w41"]
 [ext_resource type="PackedScene" uid="uid://bh6lyqabmwv2q" path="res://scenes/objects/platform.tscn" id="2_1xtuw"]
 [ext_resource type="Script" uid="uid://cgk26myixn16q" path="res://scripts/HUD.gd" id="2_bdu5j"]
 [ext_resource type="Texture2D" uid="uid://do7j0qyoo31gb" path="res://assets/sprites/HUD/health_bar_empty.png" id="3_7xlel"]
-[ext_resource type="PackedScene" uid="uid://bhn5p7m0qt6sh" path="res://scenes/entities/enemies/genericEnemy.tscn" id="3_mjydc"]
 [ext_resource type="Texture2D" uid="uid://cp4bgn1qljtxl" path="res://assets/sprites/HUD/health_bar_full.png" id="4_o6a1c"]
 [ext_resource type="Texture2D" uid="uid://cse86yqqq14am" path="res://assets/sprites/HUD/health_bar_backing_full.png" id="5_o6a1c"]
 
 [node name="testingEnv" type="Node2D" unique_id=1161666507]
+script = ExtResource("1_m6w41")
 
 [node name="Player" parent="." unique_id=912380446 instance=ExtResource("1_4ckl3")]
 position = Vector2(105, 541)
@@ -41,9 +42,9 @@ offset_bottom = 30.0
 color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 
 [node name="healthLabel" type="RichTextLabel" parent="HUD" unique_id=817048995]
-offset_left = 19.0
+offset_left = 16.0
 offset_top = 323.0
-offset_right = 182.0
+offset_right = 179.0
 offset_bottom = 346.0
 theme_override_constants/outline_size = 4
 bbcode_enabled = true
@@ -119,15 +120,3 @@ scale = Vector2(0.899, 3)
 [node name="Platform17" parent="." unique_id=1755740716 instance=ExtResource("2_1xtuw")]
 position = Vector2(563, 188)
 scale = Vector2(0.899, 3)
-
-[node name="GenericEnemy" parent="." unique_id=950333982 instance=ExtResource("3_mjydc")]
-position = Vector2(1663, 285)
-
-[node name="GenericEnemy2" parent="." unique_id=1213306500 instance=ExtResource("3_mjydc")]
-position = Vector2(487, 196)
-
-[node name="GenericEnemy3" parent="." unique_id=505772977 instance=ExtResource("3_mjydc")]
-position = Vector2(811, 583)
-
-[node name="GenericEnemy4" parent="." unique_id=1898768901 instance=ExtResource("3_mjydc")]
-position = Vector2(-800, 232)

@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 #region | Initial declarations
+
+
 @onready var raycast = get_node('rangeRay')
 @onready var attackCooldown = get_node('attackCooldown')
 ## Remember to always put the player first. Not like be nice to them, but like just put the node at the front.
@@ -76,7 +78,7 @@ func damage(amount):
 		get_node('/root').get_children()[0].add_child(freeSoulInstance)
 		freeSoulInstance.initiate(25, global_position)
 		
-		self.call_deferred('queue_free')
+		call_deferred('queue_free')
 
 func manageAttacks():
 	if targetSpotted && attackCooldown.is_stopped():
