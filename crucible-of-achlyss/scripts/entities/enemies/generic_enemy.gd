@@ -21,6 +21,7 @@ var targetSpotted = false
 func _ready() -> void:
 	rhythm()
 	mainSprite.play()
+	squish()
 
 func _process(_delta: float) -> void:
 	if targetPos != Vector2(0,0):
@@ -97,3 +98,16 @@ func manageAttacks():
 
 func coolChargeup():
 	chargeUpParticles.emitting = true
+
+var squishing = false
+
+func squish():
+	var random = randf()
+	
+	if random > 0.75:
+		mainSprite.play()
+		await get_tree().create_timer(0.8).timeout
+		mainSprite.stop()
+	
+	await get_tree().create_timer(0.5).timeout
+	squish()

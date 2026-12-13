@@ -48,8 +48,7 @@ script = ExtResource("1_ry7r0")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1779835529]
 position = Vector2(0, -4)
 sprite_frames = SubResource("SpriteFrames_i8omy")
-frame = 1
-frame_progress = 0.11203286
+frame_progress = 0.8286749
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=613751319]
 visible = false

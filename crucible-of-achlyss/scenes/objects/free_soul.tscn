@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="9_4r1na"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ex1p"]
-radius = 18.0
+radius = 16.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fw1a2"]
 animations = [{

@@ -37,7 +37,7 @@ func getParried(player):
 	avoid = player
 	direction = global_position.direction_to(get_global_mouse_position())
 	modulate = Color(1.0, 1.0, 0.0, 1.0)
-	$lighting.color = Color(1.0, 1.0, 0.0, 1.0)
+	$lighting.color = Color(1.0, 1.0, 0.451, 1.0)
 	await get_tree().create_timer(0.25).timeout
 	$parriedParticles.emitting = true
 

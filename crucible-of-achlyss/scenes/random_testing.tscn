@@ -117,6 +117,7 @@ position = Vector2(-970, 281)
 scale = Vector2(3.3374271, 12.661387)
 
 [node name="Platform16" parent="." unique_id=1122382130 instance=ExtResource("2_1xtuw")]
+visible = false
 position = Vector2(-810.9999, -169.99998)
 scale = Vector2(0.899, 3)
 
