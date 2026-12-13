@@ -76,6 +76,8 @@ var clingEntrySpeed = 0
 
 var invincibility = false
 
+var respawnPos = Vector2(0,0)
+
 #endregion
 
 func _ready() -> void:
@@ -120,6 +122,8 @@ func _process(delta: float) -> void:
 		health = healthRoof
 	if healthRoof >100:
 		healthRoof = 100
+	if healthRoof <= 0:
+		healthRoof = 1
 	
 	if !dead:
 		handleAttackInput()
@@ -460,6 +464,32 @@ func die():
 	outerWheelSprite.scale = Vector2(0,0)
 	deathParticles.scale = Vector2(1,1)
 	deathParticles.emitting = true
+	hurtbox.scale = Vector2(0,0)
+	irisSprite.hide()
+	print(irisSprite.scale)
+	eyeShake()
+	
+	await get_tree().create_timer(1.5).timeout
+	organizeOnRespawn()
+
+func createRespawnPoint(location):
+	respawnPos = location
+
+func organizeOnRespawn():
+	global_position = respawnPos
+	outerWheelSprite.scale = Vector2(1,1)
+	hurtbox.scale = Vector2(1,1)
+	irisSprite.show()
+	
+	health = 100
+	healthRoof = 100
+	dead = false
+
+func eyeShake():
+	for i in 50:
+		eyeSprite.position = Vector2(randi_range(-1,1), randi_range(-1,1))
+		await get_tree().create_timer(0.03).timeout
+	eyeSprite.position = Vector2(0,0)
 
 func collectSoul(soulValue):
 	healthRoof += soulValue
