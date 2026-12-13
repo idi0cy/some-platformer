@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://drf2w5i1my076"]
 
 [ext_resource type="Script" uid="uid://bkxw886cvk440" path="res://scripts/projectiles/enemy_bullet.gd" id="1_np37p"]
+[ext_resource type="Texture2D" uid="uid://bgojbj75kvj6u" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/vomitBullet_frame1.png" id="2_xg0ik"]
+[ext_resource type="Texture2D" uid="uid://b3014uaii7f44" path="res://assets/sprites/enemySprites/cubeOfWeirdFleshyAcidStuff/vomitBullet_frame2.png" id="3_2g2tn"]
+[ext_resource type="Texture2D" uid="uid://ca3ybbhk7snf5" path="res://assets/spotlight.png" id="4_2g2tn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dnykm"]
 size = Vector2(8, 8)
@@ -12,16 +15,22 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_p5a2v"]
 colors = PackedColorArray(1, 1, 0, 1, 1, 1, 1, 0.5803922)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5a2v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xg0ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2g2tn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
 [node name="enemyBullet" type="CharacterBody2D" unique_id=1482336390]
 script = ExtResource("1_np37p")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=323030028]
-z_index = -1
-offset_left = -6.0
-offset_top = -6.0
-offset_right = 6.0
-offset_bottom = 6.0
-color = Color(1, 0, 1, 1)
 
 [node name="hitbox" type="Area2D" parent="." unique_id=273529711]
 
@@ -49,6 +58,18 @@ color_ramp = SubResource("Gradient_p5a2v")
 [node name="lifetime" type="Timer" parent="." unique_id=2048666499]
 wait_time = 3.0
 one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=515528081]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_p5a2v")
+frame_progress = 0.90917706
+
+[node name="lighting" type="PointLight2D" parent="." unique_id=1056365165]
+position = Vector2(0, 2.3841858e-07)
+scale = Vector2(0.34838867, 0.34838867)
+color = Color(0, 1, 0, 1)
+energy = 0.25
+texture = ExtResource("4_2g2tn")
 
 [connection signal="area_shape_entered" from="hitbox" to="." method="_on_hitbox_area_shape_entered"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

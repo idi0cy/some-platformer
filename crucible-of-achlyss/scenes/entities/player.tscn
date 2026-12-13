@@ -176,8 +176,11 @@ energy = 0.5
 texture = ExtResource("9_c5rqy")
 texture_scale = 0.33
 
+[node name="wallCast" type="RayCast2D" parent="." unique_id=391173587]
+target_position = Vector2(-24, 0)
+
 [node name="attackCooldown" type="Timer" parent="." unique_id=579910299]
-wait_time = 0.15
+wait_time = 0.75
 one_shot = true
 
 [node name="dashToSlideBuffer" type="Timer" parent="." unique_id=29652960]

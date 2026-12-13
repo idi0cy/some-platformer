@@ -419,11 +419,16 @@ func handleWallMechanics():
 					clingEntrySpeed -= 4
 				else:
 					clingEntrySpeed += 4
-		
-	if Input.is_action_just_pressed("space") && is_on_wall():
-		var directionX = get_wall_normal()[0] * -1
+	
+	if Input.is_action_just_pressed("space"):
+		#var directionX = get_wall_normal()[0] * -1
+		#clinging = false
+		#wallJump(directionX * -1)
 		clinging = false
-		wallJump(directionX * -1)
+		var wallNearReturn = detectWallNear()
+		
+		if wallNearReturn != 0:
+			wallJump(wallNearReturn * -1)
 	
 	wallJumpMomentum *= 0.95
 	if (wallJumpMomentum[0] < 10 && wallJumpMomentum[0] > -10):
@@ -433,9 +438,32 @@ func handleWallMechanics():
 	
 	if is_on_floor():
 		wallJumpMomentum = Vector2(0,0)
+	
+	detectWallNear()
+	
 func wallJump(orientation):
 	playerGravity = Vector2(0,0)
 	wallJumpMomentum += Vector2((500*orientation), -600)
+func detectWallNear():
+	var collideRight = false
+	var collideLeft = false
+	
+	$wallCast.target_position = Vector2(-20, 0)
+	$wallCast.force_raycast_update()
+	if $wallCast.get_collider() is StaticBody2D:
+		collideLeft = true
+	
+	$wallCast.target_position = Vector2(20, 0)
+	$wallCast.force_raycast_update()
+	if $wallCast.get_collider() is StaticBody2D:
+		collideRight = true
+	
+	if (collideRight && collideLeft) || (!collideRight && !collideLeft):
+		return 0
+	elif collideRight:
+		return 1
+	elif collideLeft:
+		return -1
 
 #region | Basic attack script
 func handleAttackInput():
@@ -496,11 +524,11 @@ func collectSoul(soulValue):
 
 var registry = []
 
-func _on_hitbox_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_hitbox_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	if area != hurtbox && area.name != "hurtbox":
 		if area.get_parent().has_method('getParried'):
 			registry.append(area)
-func _on_hitbox_area_shape_exited(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_hitbox_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	registry.erase(area)
 
 func handleParries():
